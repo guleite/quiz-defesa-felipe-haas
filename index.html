@@ -18,29 +18,34 @@
   Por que existe: a campanha de trânsito traz lead barato, mas ruim. O quiz filtra quem tem um caso de verdade
   e entrega o contato "quente", com as respostas resumidas no WhatsApp do Felipe.
 
-  O QUE O QUIZ DESCOBRE: o que aconteceu (bafômetro positivo, recusa, pontos, multa, acidente, seguro negado),
-    em que fase está (só foi parado, notificação, processo de suspensão ou cassação), quando a carta chegou
-    (é o que separa os casos urgentes) e se a pessoa depende da CNH para trabalhar.
+  O QUE O QUIZ DESCOBRE (até 10 perguntas): o que aconteceu (bafômetro positivo, recusa, pontos, multa, acidente,
+    seguro negado), um detalhe de cada tipo de caso, a fase (só foi parado, notificação, suspensão ou cassação),
+    quando a carta chegou (é o que separa os casos urgentes), se já aconteceu antes, como está a CNH hoje,
+    se depende da CNH para trabalhar, o que mais pesa, quem cuida do caso hoje e quando quer falar com o Felipe.
 
-  LAYOUT: uma coluna estreita e centralizada (até 460 px), tudo centralizado, fonte mínima de 18 px.
+  LAYOUT: coluna centralizada (460 px no celular, 540 px no computador), tudo centralizado, fonte mínima de 18 px.
     Cada tela cabe inteira sem rolar: o encaixar() compacta em até 4 níveis (fit1 a fit4 no body).
     fit2 esconde ".x"; fit4 esconde também ".x2".
     Fotos do Felipe em moldura limpa (no celular em pé, de ponta a ponta) com degradê sobreposto só para a legenda.
     Nunca usar mask-image nas fotos: o cliente reprovou bordas "apagadas" na landing page.
 
-  FUNIL: perguntas e telas de caso intercaladas -> nome + WhatsApp -> análise -> resultado -> WhatsApp do Felipe.
-    Perguntas puladas conforme a resposta: "medicao" (só bafômetro positivo), "acidente" e "seguro" (só nesses casos).
+  FUNIL: uma tela de caso a cada duas perguntas -> nome + WhatsApp -> análise -> resultado -> WhatsApp do Felipe.
+    Telas de caso: risco (o que está em jogo), relogio (o prazo), imprensa (prints de VEJA, O Globo, ConJur e Migalhas),
+    felipe (credenciais e avaliação), metodo (como ele conduz o caso) e video (só com CONFIG.video preenchido).
+    A pergunta 2 muda com o tipo de caso (DET_DE). Para vítima de acidente e seguro negado, as perguntas 5 e 6
+    viram danos (ou prejuízo) e documentos em mãos, então todo caminho tem 10 perguntas.
     As opções de "fase" mudam com o tipo de caso, e a pergunta "prazo" muda com a fase.
 
   MODO TESTE: ?teste=1 não grava na planilha nem dispara eventos. ?teste=planilha grava na planilha sem disparar eventos.
-  ATALHOS: #exemplo abre o resultado com respostas fictícias; #tela=felipe (risco, relogio, whats...) abre aquela tela.
+  ATALHOS: #exemplo abre o resultado com respostas fictícias; #tela=imprensa (risco, relogio, felipe, metodo, whats...) abre aquela tela.
 
   CONTEÚDO: só material real, o mesmo da landing de trânsito (guleite.github.io/felipe-haas-transito):
     - Valores e prazos do CTB: multa de R$ 2.934,70 e 12 meses de suspensão (arts. 165 e 165-A), crime a partir de
       0,3 mg/L (art. 306), 20/30/40 pontos em 12 meses (art. 261), notificação de autuação em até 30 dias,
       JARI em prazo não inferior a 30 dias, CETRAN em 30 dias, cassação com 2 anos para recomeçar (art. 263).
     - Formação, OAB, escritórios, estados de atuação e seguidores: site e landing do Felipe.
-    - Avaliação: publicada por cliente no Google.
+    - Avaliação: publicada por cliente no Google. Frase da tela "metodo": legenda de um reel do Felipe (@felipefehaas).
+    - Prints de imprensa: páginas reais (as mesmas do site e da landing), recortadas no título.
   OAB (Provimento 205/2021): nada de promessa de resultado ("você vai recuperar a CNH" é proibido).
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -188,6 +193,13 @@ body.fit4 .foto-intro{--fs:.82}
 .foto-whats{--fh:clamp(220px,40vh,430px);--op:50% 16%}
 .foto-relogio{--fh:clamp(130px,22vh,240px);--op:50% 66%}
 .foto-relogio::after{background:linear-gradient(180deg,rgba(12,15,22,0) 60%,rgba(12,15,22,.6) 100%)}
+.foto-perfil{--fh:clamp(120px,21vh,240px);--op:50% 34%}
+.foto-maos{--fh:clamp(150px,25vh,330px);--op:50% 22%}
+body.fit3 .foto-maos,body.fit4 .foto-maos{--op:50% 14%}
+/* Vídeo: quadro em pé (9:16), centralizado, sem degradê por cima */
+.foto-video{--fh:clamp(250px,50vh,580px);aspect-ratio:9/16;width:auto!important;justify-self:center;background:#000}
+.foto-video::after{display:none}
+.foto-video video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
 .col{display:contents}
 .col>*{width:100%;min-width:0}
 
@@ -207,6 +219,15 @@ body.fit4 .foto-intro{--fs:.82}
 .nums div{display:grid;gap:3px;justify-items:center;align-content:center;padding:calc(var(--g)*.75) 6px;background:var(--bg)}
 .nums b{font-family:var(--ft);font-size:calc(var(--hs)*24px);font-weight:500;line-height:1.05;color:var(--tx);letter-spacing:-.02em;white-space:nowrap}
 .nums span{font-size:18px;color:var(--tx-3);line-height:1.2}
+/* Imprensa: print da página real, com o endereço do site em cima */
+.docs{display:grid;gap:calc(var(--g)*.7);width:100%}
+.doc-print{display:block;overflow:hidden;border-radius:12px;border:1px solid var(--line-2);background:#fff;text-decoration:none;transition:transform .2s,border-color .2s}
+.doc-print:hover{transform:translateY(-2px);border-color:var(--ac)}
+.doc-print img{width:100%;height:auto;max-height:calc(var(--im)*210px);object-fit:cover;object-position:50% 0}
+.barra{display:flex;align-items:center;gap:5px;padding:5px 12px;background:#e9ebef;border-bottom:1px solid #d5d8de;color:#4a5160;font:400 18px/1.2 var(--ft);text-align:left}
+.barra i{flex:none;width:8px;height:8px;border-radius:50%;background:#c3c7cf}
+.barra i:last-of-type{margin-right:6px}
+.doc-print.largo{display:none}
 /* Avaliação de cliente */
 .cita{font-size:21px;font-style:italic;line-height:1.35;color:var(--tx)}
 .cita small{display:block;margin-top:4px;font-family:var(--ft);font-style:normal;font-size:18px;font-weight:300;color:var(--tx-3)}
@@ -267,12 +288,14 @@ body.fit4 .foto-intro{--fs:.82}
 @media (max-width:360px){
   .opt{padding-left:42px;padding-right:42px}
   .marca span{display:none}
+  .leg .cargo{display:none}
 }
 /* Celular em pé: a foto vai de ponta a ponta da tela, sem moldura */
 @media (max-width:600px) and (orientation:portrait){
   .tela>.foto,.col>.foto{width:calc(100% + var(--gl) + var(--gr));margin-inline:calc(-1*var(--gl)) calc(-1*var(--gr));border:0;border-radius:0}
   .foto::after{background:linear-gradient(180deg,rgba(12,15,22,.7) 0,rgba(12,15,22,0) 14%,rgba(12,15,22,0) 50%,var(--bg) 100%)}
   .foto-relogio::after{background:linear-gradient(180deg,rgba(12,15,22,.7) 0,rgba(12,15,22,0) 18%,rgba(12,15,22,0) 70%,var(--bg) 100%)}
+  .tela>.foto-video,.col>.foto-video{width:auto;margin-inline:auto;border:1px solid var(--line);border-radius:18px}
 }
 /* Celular deitado: coluna larga e conteúdo em colunas, para não rolar */
 @media (orientation:landscape) and (max-height:520px){
@@ -282,6 +305,12 @@ body.fit4 .foto-intro{--fs:.82}
   .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .opt{padding-left:44px;padding-right:40px}
   .cards,.analisar,.risco{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .docs{display:flex;justify-content:center;align-items:flex-start}
+  .doc-print{flex:1 1 0;min-width:0;max-width:300px}
+  .doc-print img{max-height:calc(var(--im)*150px)}
+  .s-metodo .analisar{grid-template-columns:1fr}
+  .leg .cargo{display:none}
+  .com-foto>.foto.foto-video{min-height:0;height:calc(100dvh - var(--top-h) - 44px);width:auto;aspect-ratio:9/16;align-self:center;justify-self:center}
   .form{grid-template-columns:repeat(3,minmax(0,1fr))}
   .form>.btn{grid-column:1/-1}
   .com-foto{grid-template-columns:minmax(0,32%) minmax(0,1fr);column-gap:20px;align-items:center}
@@ -292,9 +321,23 @@ body.fit4 .foto-intro{--fs:.82}
 }
 /* Computador e tablet deitado: nas telas com foto, a foto grande à esquerda e o conteúdo na coluna de sempre */
 @media (min-width:980px) and (min-height:521px) and (orientation:landscape){
-  .wrap:has(>.tela.com-foto){max-width:1000px}
-  .com-foto{grid-template-columns:minmax(0,1fr) minmax(0,var(--col));column-gap:56px;align-items:center}
-  .com-foto>.foto{height:auto;min-height:min(74vh,640px);align-self:stretch}
+  :root{--col:540px}
+  body{--oh:60px}
+  .h1{font-size:calc(var(--hs)*clamp(32px,3.4vw,42px))}
+  .h-q{font-size:calc(var(--hs)*clamp(27px,2.6vw,33px))}
+  .h-case{font-size:calc(var(--hs)*clamp(28px,2.8vw,35px))}
+  .lead{font-size:22px}
+  .opt,.card-opt{font-size:20px}
+  .btn{min-height:62px;font-size:20px}
+  .wrap:has(>.tela.com-foto){max-width:1160px}
+  .wrap:has(>.tela-imprensa){max-width:1100px}
+  .tela-imprensa>*{max-width:var(--col)}
+  .tela-imprensa>.docs{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+  .doc-print.largo{display:block}
+  .doc-print img{max-height:none}
+  .com-foto{grid-template-columns:minmax(0,1fr) minmax(0,var(--col));column-gap:64px;align-items:center}
+  .com-foto>.foto{height:auto;min-height:min(78vh,720px);align-self:stretch}
+  .com-foto>.foto-video{min-height:0;height:min(78vh,720px);align-self:center}
   .com-foto>.foto img{position:absolute;inset:0}
   .com-foto>.foto .leg{bottom:5%}
   .com-foto>.col{display:grid;gap:var(--g);justify-items:center;grid-column:2}
@@ -329,7 +372,10 @@ var CONFIG = {
   whatsapp: '5551981079736',   // WhatsApp do escritório (o mesmo do site e da landing de trânsito)
   gtmId: '',                   // preencher com o GTM do Felipe quando a campanha for configurada
   metaPixelId: '',             // preencher com o Pixel do Felipe
-  webhookUrl: ''               // receptor da planilha (ver integracao-sheets/apps-script-quiz-defesa.gs). Vazio = não grava.
+  webhookUrl: '',              // receptor da planilha (ver integracao-sheets/apps-script-quiz-defesa.gs). Vazio = não grava.
+  /* Vídeo do Felipe (tela "video", antes do contato). Vazio = a tela não aparece.
+     Ex.: {src:'video/felipe-estrategia.mp4', poster:'video/felipe-estrategia.jpg'} */
+  video: null
 };
 /* ?teste=1: não grava na planilha nem dispara eventos. ?teste=planilha: grava na planilha, mas não dispara eventos. */
 var TESTE_PLANILHA = /[?&]teste=planilha\b/.test(location.search);
@@ -409,10 +455,26 @@ var P = {
     {l:'Recebi uma multa', s:'Multa de trânsito', k:'multa'},
     {l:'Acidente de trânsito', s:'Acidente de trânsito', k:'acidente'},
     {l:'Seguro negado', s:'Seguro negado', k:'seguro'}]},
+  /* Pergunta 2: um detalhe para cada tipo de caso */
   medicao:{t:'Quanto o bafômetro marcou?', sub:'O valor aparece no comprovante do teste.', opts:[
     {l:'Menos de 0,30 mg/L', s:'menos de 0,30 mg/L', k:'baixo'},
     {l:'0,30 mg/L ou mais', s:'0,30 mg/L ou mais', k:'crime', eco:'A partir de 0,3 mg/L, o caso também pode virar processo criminal (art. 306 do CTB). É a área do Felipe.'},
     {l:'Não sei ou não lembro', s:'valor não informado', k:'naosei'}]},
+  abordagem:{t:'Depois da recusa, o que aconteceu?', opts:[
+    {l:'Fui liberado com a autuação', s:'liberado com a autuação', k:'liberado'},
+    {l:'Fui levado à delegacia', s:'levado à delegacia', k:'delegacia', eco:'Quando há delegacia, o caso pode ter também um lado criminal. A defesa precisa olhar as duas frentes.'},
+    {l:'Fiz exame de sangue ou clínico', s:'fiz exame de sangue ou clínico', k:'exame'},
+    {l:'Não lembro direito', s:'não lembro os detalhes', k:'naosei'}]},
+  pontosqtd:{t:'Quantos pontos você tem hoje?', sub:'Dá para ver no app Carteira Digital de Trânsito.', opts:[
+    {l:'Menos de 20', s:'menos de 20 pontos', k:'p19'},
+    {l:'Entre 20 e 39', s:'entre 20 e 39 pontos', k:'p39', eco:'O limite muda conforme as infrações: 20, 30 ou 40 pontos em 12 meses.'},
+    {l:'40 ou mais', s:'40 pontos ou mais', k:'p40', eco:'Com 40 pontos ou mais, o processo de suspensão pode ser aberto para qualquer motorista.'},
+    {l:'Não sei', s:'não sei quantos pontos', k:'naosei'}]},
+  infracao:{t:'Qual foi a infração?', opts:[
+    {l:'Excesso de velocidade', s:'excesso de velocidade', k:'velocidade', eco:'Acima de 50% do limite, a infração já prevê suspensão da CNH, sem depender de pontos.'},
+    {l:'Celular ao volante', s:'celular ao volante', k:'celular', eco:'Segurar o celular ao dirigir é infração gravíssima: 7 pontos.'},
+    {l:'Sinal vermelho ou ultrapassagem', s:'sinal vermelho ou ultrapassagem', k:'sinal', eco:'Avançar o sinal vermelho e ultrapassar em local proibido são infrações gravíssimas.'},
+    {l:'Outra infração', s:'outra infração', k:'outra'}]},
   acidente:{t:'Como foi o acidente?', opts:[
     {l:'Só danos nos veículos', s:'só danos materiais', k:'material'},
     {l:'Alguém se feriu', s:'com ferido', k:'ferido', eco:'Acidente com ferido pode virar inquérito (art. 303 do CTB). Aí a defesa é criminal.'},
@@ -439,30 +501,85 @@ var P = {
       if(f==='negativa') return 'Quando a negativa chegou?';
       return 'Quando a notificação chegou?';
     }, get opts(){ return recente() ? PRAZO_RECENTE : PRAZO_CARTA; }},
+  /* Perguntas 5 e 6: histórico e CNH; para vítima de acidente e seguro negado, danos e documentos */
+  historico:{t:function(){ return !vitima() ? 'Já aconteceu algo parecido antes?' : tipo()==='seguro' ? 'Qual foi o prejuízo?' : 'Quais foram os danos?'; },
+    get opts(){ return !vitima() ? HIST : tipo()==='seguro' ? PREJ_SEG : DANOS; }},
+  cnh:{t:function(){ return vitima() ? 'O que você tem em mãos?' : 'Como está a sua CNH hoje?'; },
+    get opts(){ return !vitima() ? CNH : tipo()==='seguro' ? DOCS_SEG : DOCS_VIT; }},
   trabalho:{t:'Você depende da CNH para trabalhar?', opts:[
     {l:'Sim, sou motorista profissional', s:'Sim, sou motorista profissional', k:'prof'},
     {l:'Sim, uso o carro para trabalhar', s:'Sim, uso o carro para trabalhar', k:'usa'},
     {l:'Ajuda, mas não é essencial', s:'Ajuda, mas não é essencial', k:'ajuda'},
-    {l:'Não dependo', s:'Não', k:'nao'}]}
+    {l:'Não dependo', s:'Não', k:'nao'}]},
+  preocupa:{t:'O que mais pesa para você agora?', get opts(){ return vitima() ? PREOC_VIT : PREOC; }},
+  advogado:{t:'Alguém já está cuidando do seu caso?', opts:[
+    {l:'Ainda não', s:'ainda ninguém', k:'ninguem'},
+    {l:'Um despachante', s:'um despachante', k:'despachante'},
+    {l:'Um advogado, mas quero outra opinião', s:'um advogado, mas quero outra opinião', k:'outro', eco:'Uma segunda leitura do caso é comum. O Felipe faz essa análise.'},
+    {l:'Eu mesmo estou fazendo a defesa', s:'eu mesmo', k:'eu', eco:'Cada defesa tem forma e prazo próprios. Vale uma leitura técnica antes de enviar.'}]},
+  quando:{t:'Quando você quer falar com o Felipe?', opts:[
+    {l:'Hoje', s:'hoje', k:'hoje'},
+    {l:'Nesta semana', s:'nesta semana', k:'semana'},
+    {l:'Só quero entender melhor por enquanto', s:'só quero entender melhor por enquanto', k:'depois'}]}
 };
-/* Ao trocar uma resposta, apaga as que dependiam dela */
-var DEPENDE = {oque:['medicao','acidente','seguro','fase','prazo'], fase:['prazo']};
-var QORDER = ['oque','medicao','acidente','seguro','fase','prazo','trabalho'];
-var FLOW = ['intro','medicao','acidente','seguro','risco','fase','prazo','relogio','trabalho','felipe','contato','analise','resultado','whats'];
-var CASES = ['risco','relogio','felipe'];
+var HIST = [
+  {l:'Não, é a primeira vez', s:'primeira vez', k:'primeira'},
+  {l:'Sim, nos últimos 12 meses', s:'já aconteceu nos últimos 12 meses', k:'recente'},
+  {l:'Sim, há mais de um ano', s:'já aconteceu há mais de um ano', k:'antigo'},
+  {l:'Já tive a CNH suspensa', s:'já tive a CNH suspensa', k:'suspensa', eco:'Uma suspensão anterior entra no histórico e muda a estratégia da defesa.'}];
+var CNH = [
+  {l:'Comigo, normal', s:'comigo, normal', k:'normal'},
+  {l:'Foi recolhida na abordagem', s:'recolhida na abordagem', k:'recolhida', eco:'Recolher o documento na hora não encerra o caso: as defesas continuam abertas.'},
+  {l:'Já está suspensa', s:'já está suspensa', k:'suspensa', eco:'Com a suspensão aplicada, dirigir nesse período leva à cassação (art. 263 do CTB).'},
+  {l:'É provisória (permissão para dirigir)', s:'provisória (permissão para dirigir)', k:'provisoria', eco:'Na permissão para dirigir, uma infração grave ou gravíssima pode impedir a CNH definitiva.'}];
+var DANOS = [
+  {l:'Só no veículo', s:'só no veículo', k:'veiculo'},
+  {l:'Eu me feri', s:'me feri', k:'feri', eco:'Os danos à sua saúde também entram no pedido de indenização, além do veículo.'},
+  {l:'Fiquei sem poder trabalhar', s:'fiquei sem poder trabalhar', k:'renda', eco:'O que você deixou de ganhar também pode entrar na conta.'},
+  {l:'Mais de um desses', s:'mais de um tipo de dano', k:'varios'}];
+var PREJ_SEG = [
+  {l:'Perda total do veículo', s:'perda total do veículo', k:'pt'},
+  {l:'Conserto do veículo', s:'conserto do veículo', k:'conserto'},
+  {l:'Roubo ou furto', s:'roubo ou furto', k:'roubo'},
+  {l:'Danos a outras pessoas', s:'danos a outras pessoas', k:'terceiros'}];
+var DOCS_VIT = [
+  {l:'Boletim e fotos', s:'boletim e fotos', k:'bofotos'},
+  {l:'Só o boletim', s:'só o boletim', k:'bo'},
+  {l:'Fotos ou testemunhas', s:'fotos ou testemunhas', k:'fotos'},
+  {l:'Ainda nada', s:'ainda nada', k:'nada', eco:'Comece pelo boletim de ocorrência: ele é o primeiro registro do caso.'}];
+var DOCS_SEG = [
+  {l:'Apólice e negativa por escrito', s:'apólice e negativa por escrito', k:'tudo'},
+  {l:'Só a apólice', s:'só a apólice', k:'apolice'},
+  {l:'Só o boletim', s:'só o boletim', k:'bo'},
+  {l:'Ainda nada', s:'ainda nada', k:'nada', eco:'Peça à seguradora a negativa por escrito e uma cópia da apólice.'}];
+var PREOC = [
+  {l:'Ficar sem dirigir', s:'ficar sem dirigir', k:'dirigir'},
+  {l:'Perder trabalho ou renda', s:'perder trabalho ou renda', k:'renda'},
+  {l:'Responder a processo criminal', s:'responder a processo criminal', k:'criminal'},
+  {l:'O dinheiro: multa e custos', s:'o dinheiro (multa e custos)', k:'dinheiro'}];
+var PREOC_VIT = [
+  {l:'Receber o que é meu', s:'receber o que é meu', k:'receber'},
+  {l:'O tempo que isso pode levar', s:'o tempo que isso pode levar', k:'tempo'},
+  {l:'Os custos para cobrar', s:'os custos para cobrar', k:'custos'},
+  {l:'Não saber por onde começar', s:'não saber por onde começar', k:'comeco'}];
 
-/* Perguntas que só aparecem para quem precisa delas */
+/* Ao trocar uma resposta, apaga as que dependiam dela */
+var DETALHES = ['medicao','abordagem','pontosqtd','infracao','acidente','seguro'];
+var DEPENDE = {oque:DETALHES.concat(['fase','prazo','historico','cnh','preocupa']), acidente:['historico','cnh','preocupa'], fase:['prazo']};
+var QORDER = ['oque'].concat(DETALHES,['fase','prazo','historico','cnh','trabalho','preocupa','advogado','quando']);
+/* Uma tela de caso a cada duas perguntas */
+var FLOW = ['intro'].concat(DETALHES,['risco','fase','prazo','relogio','historico','cnh','imprensa','trabalho','preocupa','felipe','advogado','metodo','quando','video','contato','analise','resultado','whats']);
+var CASES = ['risco','relogio','imprensa','felipe','metodo','video'];
+
+/* Perguntas e telas que só aparecem para quem precisa delas */
+var DET_DE = {positivo:'medicao', recusa:'abordagem', pontos:'pontosqtd', multa:'infracao', acidente:'acidente', seguro:'seguro'};
+function vitima(){ return tipo()==='seguro' || (tipo()==='acidente' && (opt('acidente')||{}).k==='vitima'); }
 function pula(id){
-  var k=tipo();
-  if(id==='medicao') return k!=='positivo';
-  if(id==='acidente') return k!=='acidente';
-  if(id==='seguro') return k!=='seguro';
+  if(DETALHES.indexOf(id)>=0) return DET_DE[tipo()]!==id;
+  if(id==='video') return !(CONFIG.video && CONFIG.video.src);
   return false;
 }
-function detalhe(){
-  var k=tipo();
-  return k==='positivo' ? opt('medicao') : k==='acidente' ? opt('acidente') : k==='seguro' ? opt('seguro') : null;
-}
+function detalhe(){ var id=DET_DE[tipo()]; return id ? opt(id) : null; }
 
 /* ======================= ÍCONES ======================= */
 var IC = {
@@ -577,6 +694,12 @@ function ecoDe(id,o){
     return '';
   }
   if(id==='trabalho' && o.k==='prof') return g==='pontos' ? 'Para motorista profissional, o limite é de 40 pontos.' : 'Para quem vive de dirigir, o prazo pesa ainda mais.';
+  if(id==='historico' && o.k==='recente'){
+    if(tipo()==='positivo') return 'Na Lei Seca, repetir a infração em 12 meses dobra a multa e pode levar à cassação da CNH.';
+    if(tipo()==='recusa') return 'Na recusa, repetir a infração em 12 meses dobra a multa.';
+    return 'Infrações dos últimos 12 meses entram na conta. Vale ter a lista de multas em mãos.';
+  }
+  if(id==='advogado' && o.k==='despachante') return calcular().crime ? 'Quando o caso pode virar processo criminal, a defesa precisa de advogado.' : '';
   return o.eco||'';
 }
 function ligarPergunta(id){
@@ -656,14 +779,17 @@ function riscoDe(){
     ['Prazo','a cobrança contra a seguradora também tem prazo']]};
 }
 TELAS.risco=function(){
-  var r=riscoDe(), vitima=(detalhe()||{}).k==='vitima' || tipo()==='seguro';
-  return '<div class="tela">'+
+  var r=riscoDe();
+  return '<div class="tela com-foto">'+
+    '<figure class="foto foto-perfil x"><img src="img/felipe-perfil.webp" alt="Felipe Raúl Haas, de perfil" width="900" height="1092"></figure>'+
+    '<div class="col">'+
     '<p class="tag x">'+esc(r.tag)+'</p>'+
     '<h1 class="h-case">'+r.h+'</h1>'+
     '<ul class="risco">'+r.itens.map(function(it,j){ return '<li'+(j===2?' class="x2"':'')+'><b>'+esc(it[0])+'</b><span>'+esc(it[1])+'</span></li>'; }).join('')+'</ul>'+
-    '<p class="lead">'+(vitima ? 'Tem caminho. <b>Mas depende do caso e do prazo.</b>' : 'Tem saída. <b>Mas depende do tipo de caso e do prazo.</b>')+'</p>'+
+    '<p class="lead">'+(vitima() ? 'Tem caminho. <b>Mas depende do caso e do prazo.</b>' : 'Tem saída. <b>Mas depende do tipo de caso e do prazo.</b>')+'</p>'+
     (r.fonte?'<p class="fonte x">'+esc(r.fonte)+'</p>':'')+
     botao('Continuar')+
+    '</div>'+
   '</div>';
 };
 LIGAR.risco=seguir;
@@ -708,11 +834,12 @@ LIGAR.relogio=seguir;
 
 /* Caso 3 · Quem é o Felipe: criminalista no caso de trânsito (sem números de casos ganhos) */
 TELAS.felipe=function(){
-  var g=grupo(), d=(detalhe()||{}).k, lead;
-  if(g==='lei') lead='Se a Lei Seca virar processo criminal, <b>a sua defesa não troca de mãos.</b>';
-  else if(g==='acidente' && d!=='vitima') lead='Se o acidente virar inquérito, <b>a sua defesa não troca de mãos.</b>';
-  else if(g==='multa'||g==='pontos') lead='Leitura técnica do auto: <b>aparelho, abordagem, notificação e prazos</b>, um a um.';
-  else lead='Atendimento direto com o Felipe, <b>do primeiro contato à última instância.</b>';
+  var g=grupo(), pk=(opt('preocupa')||{}).k, lead;
+  if(vitima()) lead='Atendimento direto com o Felipe, <b>do primeiro contato à última instância.</b>';
+  else if(pk==='criminal' || calcular().crime) lead='Se o caso virar processo criminal, <b>a sua defesa não troca de mãos.</b>';
+  else if(pk==='dirigir' || pk==='renda') lead='Quem depende da CNH não pode perder prazo. <b>O atendimento é direto com o Felipe.</b>';
+  else if(g==='lei') lead='Se a Lei Seca virar processo criminal, <b>a sua defesa não troca de mãos.</b>';
+  else lead='Leitura técnica do caso: <b>abordagem, notificação, provas e prazos</b>, um a um.';
   return '<div class="tela com-foto">'+
     '<figure class="foto foto-felipe"><img src="img/felipe-poltrona.webp" alt="Felipe Raúl Haas sentado em poltrona de couro" width="800" height="993"><figcaption class="leg"><b>Felipe Raúl Haas</b><span><i class="cargo">Advogado criminalista · </i>OAB/RS 107.991</span></figcaption></figure>'+
     '<div class="col">'+
@@ -725,6 +852,67 @@ TELAS.felipe=function(){
   '</div>';
 };
 LIGAR.felipe=seguir;
+
+/* Caso 3 · Imprensa: prints das páginas reais, com o título visível de cara */
+var PRINTS = [
+  {site:'veja.abril.com.br', img:'print-veja.webp', w:760, h:304, url:'https://veja.abril.com.br/brasil/operacao-mira-agencia-de-turismo-que-vendeu-pacotes-com-ingressos-falsos-para-a-copa/', alt:'Print da VEJA: Operação mira agência de turismo que vendeu pacotes com ingressos falsos para a Copa'},
+  {site:'oglobo.globo.com', img:'print-oglobo.webp', w:530, h:324, url:'https://oglobo.globo.com/rio/noticia/2026/05/19/esquema-de-fraudes-na-venda-de-pacotes-de-turismo-em-eventos-esportivos-suspeito-e-citado-em-41-inqueritos-no-rio-diz-policia.ghtml', alt:'Print de O Globo: Esquema de fraudes na venda de pacotes de turismo em eventos esportivos'},
+  {site:'conjur.com.br', img:'print-conjur.webp', w:530, h:264, url:'https://conjur.com.br/2026-mar-31/a-inconstitucionalidade-da-nova-competencia-penal-na-lei-no-15-358-26/', alt:'Print do ConJur: A inconstitucionalidade da nova competência penal na Lei nº 15.358/26, artigo de Felipe Raúl Haas', cls:'x'},
+  {site:'migalhas.com.br', img:'print-migalhas.webp', w:760, h:237, url:'https://www.migalhas.com.br/depeso/454327/substituicao-da-defesa-e-reabertura-do-art-422-no-juri', alt:'Print do Migalhas: Substituição da defesa e reabertura do art. 422 no júri, artigo de Felipe Raúl Haas', cls:'largo'}
+];
+TELAS.imprensa=function(){
+  return '<div class="tela tela-imprensa">'+
+    '<p class="tag x">Felipe na imprensa</p>'+
+    '<h1 class="h-case">Um nome que a imprensa <em>procura.</em></h1>'+
+    '<p class="lead x">Casos acompanhados por veículos nacionais e <b>artigos assinados por ele</b> no ConJur e no Migalhas.</p>'+
+    '<div class="docs">'+PRINTS.map(function(d){
+      return '<a class="doc-print'+(d.cls?' '+d.cls:'')+'" href="'+esc(d.url)+'" target="_blank" rel="noopener"><span class="barra" aria-hidden="true"><i></i><i></i><i></i>'+esc(d.site)+'</span>'+
+        '<img src="img/'+d.img+'" alt="'+esc(d.alt)+'" width="'+d.w+'" height="'+d.h+'" loading="lazy"></a>';
+    }).join('')+'</div>'+
+    botao('Continuar')+
+  '</div>';
+};
+LIGAR.imprensa=seguir;
+
+/* Caso 5 · Como o Felipe conduz o caso. A frase é dele, de uma publicação no Instagram. */
+function passosMetodo(){
+  var g=grupo();
+  if(vitima()) return [['Leitura do caso', tipo()==='seguro' ? 'apólice, negativa e boletim' : 'boletim, provas e danos'],['Provas organizadas','o que sustenta a cobrança'],['Cobrança','com acompanhamento até o fim']];
+  if(g==='acidente') return [['Leitura do caso','boletim, provas e testemunhas'],['Defesa em cada frente','delegacia, Detran e Justiça'],['Acompanhamento','até a última instância']];
+  return [['Leitura do caso','auto, notificação e prazos'],['Defesa no prazo','defesa prévia, JARI e CETRAN'],['Até o fim', g==='lei' ? 'inclusive se virar processo criminal' : 'e, se for preciso, na Justiça']];
+}
+TELAS.metodo=function(){
+  return '<div class="tela com-foto">'+
+    '<figure class="foto foto-maos"><img src="img/felipe-maos.webp" alt="Felipe Raúl Haas sob a luz de um refletor" width="900" height="1123"><figcaption class="leg"><b>Felipe Raúl Haas</b><span><i class="cargo">Advogado criminalista · </i>OAB/RS 107.991</span></figcaption></figure>'+
+    '<div class="col">'+
+    '<p class="tag x">Como funciona</p>'+
+    '<h1 class="h-case">Como o Felipe <em>conduz o seu caso.</em></h1>'+
+    '<ol class="analisar">'+passosMetodo().map(function(e,j){ return '<li'+(j===2?' class="x2"':'')+'><span><b>'+esc(e[0])+'</b> · '+esc(e[1])+'</span></li>'; }).join('')+'</ol>'+
+    '<p class="cita x">“A estratégia está em saber o que fazer, quando agir e por quê.”<small>Felipe Raúl Haas, no Instagram</small></p>'+
+    botao('Continuar')+
+    '</div>'+
+  '</div>';
+};
+LIGAR.metodo=seguir;
+
+/* Caso 6 · Vídeo do Felipe (só aparece com CONFIG.video preenchido) */
+TELAS.video=function(){
+  var v=CONFIG.video||{};
+  return '<div class="tela com-foto">'+
+    '<figure class="foto foto-video"><video id="vid" src="'+esc(v.src||'')+'"'+(v.poster?' poster="'+esc(v.poster)+'"':'')+' playsinline controls preload="metadata"></video></figure>'+
+    '<div class="col">'+
+    '<p class="tag x">Em vídeo</p>'+
+    '<h1 class="h-case">'+(v.titulo||'Estratégia é saber <em>o momento de agir.</em>')+'</h1>'+
+    '<p class="lead x">'+(v.texto||'O Felipe fala sobre o que mais pesa num caso: <b>agir na hora certa.</b>')+'</p>'+
+    botao('Continuar')+
+    '</div>'+
+  '</div>';
+};
+LIGAR.video=function(){
+  seguir();
+  var v=$('#vid',stage);
+  if(v){ v.addEventListener('loadedmetadata', encaixarDepois); v.addEventListener('play', function(){ track('video_play',{video:(CONFIG.video||{}).src}); }, {once:true}); }
+};
 
 /* Nome, WhatsApp e cidade (o lead vai para a planilha aqui) */
 TELAS.contato=function(){
@@ -792,16 +980,20 @@ var URG = {
   correndo:{selo:'O prazo está correndo', planilha:'Correndo'},
   preparar:{selo:'Hora de preparar a defesa', planilha:'Preparar a defesa'}
 };
+function val(id){ var o=opt(id); return (o && !pula(id)) ? o : null; }
 function calcular(){
   var f=faseK(), p=(opt('prazo')||{}).k, t=(opt('trabalho')||{}).k, d=(detalhe()||{}).k;
+  var h=(val('historico')||{}).k, c=(val('cnh')||{}).k, q=(opt('quando')||{}).k;
   var doc = f && f!=='parado';
-  var crime = d==='crime' || d==='ferido' || d==='morte' || f==='inquerito';
+  var crime = d==='crime' || d==='ferido' || d==='morte' || d==='delegacia' || f==='inquerito';
   var dor = t==='prof' || t==='usa';
+  var reincidente = h==='recente' || h==='suspensa';
+  var cnhRisco = c==='suspensa' || c==='recolhida' || c==='provisoria';
   /* Depois da JARI, o CETRAN tem 30 dias: entre 1 e 3 semanas, o prazo já está perto do fim */
   var urgencia = !doc ? 'preparar' : (p==='d30' || (f==='recurso' && p==='d21')) ? 'apertado' : p==='naosei' ? 'conferir' : 'correndo';
   var prioridade =
-    (urgencia==='apertado' || (doc && (crime || f==='cassacao')) || (doc && dor && p!=='d7')) ? 'A' :
-    (doc || dor || crime) ? 'B' : 'C';
+    (urgencia==='apertado' || (doc && (crime || f==='cassacao' || reincidente || c==='suspensa')) || (doc && dor && p!=='d7') || ((doc || crime) && q==='hoje')) ? 'A' :
+    (doc || dor || crime || cnhRisco || q==='hoje' || q==='semana') ? 'B' : 'C';
   return {prioridade:prioridade, urgencia:urgencia, crime:crime, dor:dor, qualificado:prioridade!=='C'};
 }
 function itensResultado(){
@@ -815,6 +1007,13 @@ function itensResultado(){
     : ['O boletim de ocorrência','Quem responde pelos danos','O processo no Detran, se houver'];
   else it=['A apólice e as coberturas','O motivo dado para a recusa', d==='alcool' ? 'A prova do consumo de álcool' : 'Como questionar a negativa'];
   if(f==='cassacao') it[2]='A defesa no processo de cassação';
+  if(k==='recusa' && d==='delegacia') it[2]='A defesa criminal, desde o início';
+  var h=(val('historico')||{}).k, c=(val('cnh')||{}).k;
+  if(c==='provisoria') it.push('O risco para a CNH definitiva');
+  else if(c==='suspensa') it.push('A suspensão que já está valendo');
+  else if(h==='recente' || h==='suspensa') it.push('O histórico dos últimos 12 meses');
+  else if(h==='feri' || h==='renda' || h==='varios') it.push('Os danos à saúde e a renda perdida');
+  else if(c==='nada') it.push('Os documentos que faltam reunir');
   return it;
 }
 function quando(){
@@ -847,7 +1046,7 @@ TELAS.resultado=function(){
       '<span class="selo"><i></i>'+esc(URG[r.urgencia].selo)+'</span></div>'+
     '<h1 class="h-q">'+esc(S.nome||'Você')+', seu caso tem '+(defesa()?'caminhos de defesa':'caminhos')+', <em>e o prazo importa.</em></h1>'+
     '<p class="h-sec x">O que o Felipe vai examinar</p>'+
-    '<ol class="analisar">'+itensResultado().map(function(t,j){ return '<li'+(j===2?' class="x2"':'')+'>'+esc(t)+'</li>'; }).join('')+'</ol>'+
+    '<ol class="analisar">'+itensResultado().map(function(t,j){ return '<li'+(j===2?' class="x2"':j===3?' class="x"':'')+'>'+esc(t)+'</li>'; }).join('')+'</ol>'+
     '<p class="aviso prazo x2">'+avisoResultado(r)+'</p>'+
     botao('Enviar meu caso ao Felipe')+
     '<p class="small">Orientação geral, sem promessa de resultado. Só a leitura do caso mostra o que cabe nele.</p>'+
@@ -857,23 +1056,33 @@ LIGAR.resultado=seguir;
 
 /* Última tela: WhatsApp do Felipe com as respostas resumidas */
 function fecho(){
-  var g=grupo(), f=faseK();
+  var g=grupo(), f=faseK(), c=(val('cnh')||{}).k;
+  if(g==='seguro') return c==='tudo' ? 'Posso mandar a apólice e a negativa?' : c==='apolice' ? 'Posso mandar a apólice?' : c==='bo' ? 'Posso mandar o boletim de ocorrência?' : 'Quero entender o que fazer.';
+  if(g==='acidente' && vitima()) return c==='bofotos' ? 'Posso mandar o boletim e as fotos?' : c==='bo' ? 'Posso mandar o boletim de ocorrência?' : c==='fotos' ? 'Posso mandar as fotos do acidente?' : 'Quero entender por onde começar.';
   if(g==='acidente') return 'Posso mandar o boletim de ocorrência?';
-  if(g==='seguro') return f==='parado' ? 'Quero entender o que fazer.' : 'Posso mandar a negativa da seguradora?';
   if(f==='parado') return g==='pontos' ? 'Quero entender o que fazer antes de chegar ao limite.' : 'Quero saber o que fazer antes de a notificação chegar.';
-  return 'Posso mandar a foto da notificação?';
+  return f==='recurso' ? 'Posso mandar a decisão da JARI?' : 'Posso mandar a foto da notificação?';
 }
 function mensagem(){
   var o=opt('oque'), d=detalhe(), f=opt('fase'), p=opt('prazo'), t=opt('trabalho');
+  var linhas=[
+    ['O que aconteceu', o ? o.s+(d?' ('+d.s+')':'') : '-'],
+    ['Fase', f?f.s:'-'],
+    [rotuloQuando(), p?p.s:'-'],
+    [!vitima() ? 'Antes' : tipo()==='seguro' ? 'Prejuízo' : 'Danos', (val('historico')||{}).s],
+    [vitima() ? 'Em mãos' : 'CNH hoje', (val('cnh')||{}).s],
+    ['Depende da CNH para trabalhar', t?t.s:'-'],
+    ['O que mais pesa', (opt('preocupa')||{}).s],
+    ['Quem cuida do caso', (opt('advogado')||{}).s],
+    ['Quero falar', (opt('quando')||{}).s]
+  ].filter(function(l){ return l[1]; });
+
   return 'Olá, Dr. Felipe. Sou '+(S.nomeCompleto||S.nome||'')+(S.cidade?', de '+S.cidade:'')+'. Fiz o quiz "Sua CNH corre risco?" no site.\n\n'+
-    '• O que aconteceu: '+(o?o.s:'-')+(d?' ('+d.s+')':'')+'\n'+
-    '• Fase: '+(f?f.s:'-')+'\n'+
-    '• '+rotuloQuando()+': '+(p?p.s:'-')+'\n'+
-    '• Depende da CNH para trabalhar: '+(t?t.s:'-')+'\n\n'+
+    linhas.map(function(l){ return '• '+l[0]+': '+l[1]; }).join('\n')+'\n\n'+
     fecho();
 }
 TELAS.whats=function(){
-  var g=grupo(), doc = g==='acidente' ? 'o boletim de ocorrência' : g==='seguro' ? 'a negativa da seguradora' : 'a notificação';
+  var g=grupo(), doc = g==='acidente' ? 'o boletim de ocorrência' : g==='seguro' ? 'a apólice ou a negativa' : 'a notificação';
   return '<div class="tela com-foto">'+
     '<figure class="foto foto-whats"><img src="img/felipe-cta.webp" alt="Felipe Raúl Haas, advogado criminalista" width="900" height="1117"><figcaption class="leg"><b>Felipe Raúl Haas</b><span><i class="cargo">Advogado criminalista · </i>OAB/RS 107.991</span></figcaption></figure>'+
     '<div class="col">'+
@@ -908,10 +1117,11 @@ function postar(dados){
   try{ fetch(CONFIG.webhookUrl,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)}); }catch(e){}
 }
 function enviarLead(){
-  var r=S.res, val=function(id){ var o=opt(id); return (o && !pula(id)) ? o.s : ''; }, d=detalhe();
+  var r=S.res, v=function(id){ return (val(id)||{}).s || ''; }, d=detalhe();
   var lead={
     nome:S.nomeCompleto, whatsapp:S.whats, cidade:S.cidade,
-    ocorrencia:val('oque'), detalhe:d?d.s:'', fase:val('fase'), prazo:quando(), trabalho:val('trabalho'),
+    ocorrencia:v('oque'), detalhe:d?d.s:'', fase:v('fase'), prazo:quando(), historico:v('historico'), cnh:v('cnh'),
+    trabalho:v('trabalho'), preocupacao:v('preocupa'), advogado:v('advogado'), quando_falar:v('quando'),
     prioridade:r.prioridade, urgencia:URG[r.urgencia].planilha, qualificado:r.qualificado,
     pagina:location.href.split('#')[0], referrer:document.referrer, data:new Date().toISOString(),
     origem:'quiz-cnh', id:leadId(), etapa:1, respostas:respostasTexto()
@@ -934,7 +1144,7 @@ document.addEventListener('keydown', function(e){
 /* ======================= ATALHOS ======================= */
 function exemplo(){
   S.nome='Carlos'; S.nomeCompleto='Carlos Souza'; S.whats='5551999999999'; S.cidade='Porto Alegre';
-  S.a={oque:0, medicao:1, fase:1, prazo:2, trabalho:0};
+  S.a={oque:0, medicao:1, fase:1, prazo:2, historico:0, cnh:0, trabalho:0, preocupa:1, advogado:0, quando:0};
   S.res=calcular(); S.i=FLOW.indexOf('resultado'); mostrar(0);
 }
 /* #tela=felipe (ou risco, relogio, contato, whats...) abre direto aquela tela, com as respostas do exemplo */
