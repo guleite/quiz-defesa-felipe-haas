@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0f16">
+<title>Diagnóstico da Defesa | Felipe Raúl Haas, advogado criminalista</title>
+<meta name="description" content="Seu familiar está preso e a defesa não anda? Responda poucas perguntas e entenda em que fase o caso está, o que ainda pode ser analisado e como pedir uma revisão da defesa.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seu familiar está preso e a defesa não anda?">
+<meta property="og:description" content="Diagnóstico da Defesa · Felipe Raúl Haas, Tribunal do Júri e defesa criminal. Resultado na hora, com sigilo.">
+<meta property="og:url" content="https://guleite.github.io/quiz-defesa-felipe-haas/">
+<meta property="og:image" content="https://guleite.github.io/quiz-defesa-felipe-haas/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!--
+  DIAGNÓSTICO DA DEFESA · quiz-funil de Felipe Raúl Haas (Tribunal do Júri e defesa criminal)
+  Público: a FAMÍLIA de quem está preso e não consegue um advogado que resolva (dor central do briefing de 14/12/2026).
+
+  LAYOUT: uma coluna estreita e centralizada (até 460 px) em qualquer aparelho, com tudo centralizado.
+    Fonte mínima de 18 px. Cada tela cabe inteira na primeira visualização, sem rolar:
+    o encaixar() compacta em até 4 níveis (fit1 a fit4 no body). fit2 esconde ".x"; fit4 esconde também ".x2".
+
+  FUNIL: perguntas e telas de autoridade intercaladas -> nome + WhatsApp -> análise -> resultado -> WhatsApp do Felipe.
+    Telas puladas conforme a resposta: "tempo" (só para quem está preso há mais tempo) e "sinais" (só se já existe defesa).
+
+  MODO TESTE: ?teste=1 não grava na planilha nem dispara eventos. ?teste=planilha grava na planilha sem disparar eventos.
+  ATALHOS: #exemplo abre o resultado com respostas fictícias; #tela=imprensa (felipe, troca, vozes, whats...) abre aquela tela.
+
+  CONTEÚDO: só material real.
+    - Frases das famílias: ditas pelo Felipe na reunião de start (briefing-site.md).
+    - Manifesto e tom de voz: "HAAS · Estratégia de Marca" (Drive do cliente).
+    - Formação, OAB, cidades e estados de atuação: haasadvocacia.com.br.
+    - Matérias e artigos: conferidos um a um (ConJur, VEJA, Migalhas e outros). Sem números de casos ganhos.
+  OAB (Provimento 205/2021): nada de promessa de resultado. Prazos citados são os da lei (CPP), em linguagem geral.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="preload" as="image" href="img/felipe-rosto.webp">
+<style>
+:root{
+  --bg:#0c0f16;
+  --card:#131824;
+  --card-2:#1a202d;
+  --line:#232a3a;
+  --line-2:#343c50;
+  --tx:#f3f2ee;
+  --tx-2:#d1d1d1;
+  --tx-3:#9aa3b5;
+  --ac:#f3f2ee;
+  --err:#ff8a80;
+  --zap:#25d366;
+  --ft:'Sora',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ff:'Tinos','Times New Roman',Times,serif;
+  --col:460px;
+  --top-h:56px;
+  --gl:max(16px,env(safe-area-inset-left,0px));
+  --gr:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:var(--tx);font-family:var(--ff);font-size:20px;line-height:1.4;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  /* Da sombra à luz: um foco de luz no alto da tela */
+  background:radial-gradient(ellipse min(90vw,720px) 46% at 50% -8%,rgba(243,242,238,.11),rgba(243,242,238,0) 72%),var(--bg);
+  /* Escalas que o encaixar() reduz quando a tela não cabe. O texto nunca fica abaixo de 18 px. */
+  --g:clamp(10px,1.7vh,16px);
+  --im:1;
+  --hs:1;
+  --oh:54px;
+}
+body.fit1{--g:clamp(7px,1.1vh,11px);--im:.84}
+body.fit2{--g:clamp(7px,1.1vh,11px);--im:.8}
+body.fit3,body.fit4{--g:6px;--im:.66;--hs:.9;--oh:48px}
+body.fit2 .x,body.fit3 .x,body.fit4 .x{display:none!important}
+body.fit4 .x2{display:none!important}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;font-family:var(--ft);font-weight:500;line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
+h1:focus,h1:focus-visible{outline:none}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:var(--col);margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.luz{color:var(--tx)}
+.dim{color:var(--tx-3)}
+.nw{white-space:nowrap}
+
+/* ---------- Topo ---------- */
+.topo{flex:none;position:relative;z-index:20;border-bottom:1px solid var(--line);background:rgba(12,15,22,.86);backdrop-filter:blur(6px)}
+.topo-row{display:flex;align-items:center;justify-content:center;gap:14px;height:var(--top-h)}
+.marca{display:flex;align-items:center;gap:12px}
+.marca .simb{height:26px;width:auto}
+.marca .nome{height:15px;width:auto}
+.marca span{font-family:var(--ft);font-size:18px;font-weight:300;color:var(--tx-3);letter-spacing:.02em;white-space:nowrap}
+.prog{flex:1;display:flex;align-items:center;gap:12px;min-width:0}
+.back{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:transparent;cursor:pointer;color:var(--tx-2);transition:border-color .2s,color .2s}
+.back:hover{border-color:var(--ac);color:var(--tx)}
+.back[disabled]{visibility:hidden}
+.back svg{width:18px;height:18px}
+.bar{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9aa3b5,var(--ac));border-radius:2px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.prog-label{flex:none;font-family:var(--ft);font-size:18px;color:var(--tx-3);white-space:nowrap}
+.prog-label b{color:var(--tx);font-weight:500}
+body.com-prog .marca{display:none}
+
+/* ---------- Palco ---------- */
+.stage{flex:1;min-height:0;position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;padding-block:clamp(12px,2.2vh,26px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen>.wrap{flex:1 0 auto;display:flex;flex-direction:column}
+.tela{width:100%;margin-block:auto;display:grid;gap:var(--g);text-align:center;justify-items:center}
+.tela>*{width:100%;min-width:0}
+.screen.enter{animation:enter .45s cubic-bezier(.2,.7,.2,1) both}
+.screen.enter-back{animation:enterBack .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes enterBack{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+body.tela-case .stage::before{content:"";position:absolute;left:50%;top:-30%;width:min(140vw,980px);height:90%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(243,242,238,.07),rgba(243,242,238,0));pointer-events:none}
+
+/* Tipografia */
+.tag{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--ft);font-size:18px;font-weight:400;line-height:1.25;color:var(--tx-3);letter-spacing:.08em;text-transform:uppercase}
+.tag::before,.tag::after{content:"";flex:none;width:18px;height:1px;background:var(--line-2)}
+.h1{font-size:calc(var(--hs)*clamp(27px,7.6vw,33px))}
+.h-q{font-size:calc(var(--hs)*clamp(23px,6.2vw,27px))}
+.h-case{font-size:calc(var(--hs)*clamp(24px,6.6vw,29px))}
+.h1 em,.h-q em,.h-case em{font-family:var(--ff);font-style:italic;font-weight:400;letter-spacing:0;color:var(--tx-2)}
+.lead{font-size:20px;color:var(--tx-2);line-height:1.42}
+.lead b{color:var(--tx);font-weight:700}
+.sub{font-size:19px;color:var(--tx-3);margin-top:calc(var(--g)*-.5)}
+.small{font-size:18px;color:var(--tx-3);line-height:1.35}
+
+/* ---------- Botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:56px;padding:10px 22px;border:0;border-radius:999px;background:var(--ac);color:#0c0f16;font:500 18px/1.2 var(--ft);letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:transform .2s,opacity .2s,background .2s;box-shadow:0 16px 40px -18px rgba(243,242,238,.55)}
+.btn:hover{transform:translateY(-2px);background:#fff}
+.btn[disabled]{opacity:.35;cursor:not-allowed;transform:none}
+.btn svg{width:22px;height:22px;flex:none}
+
+/* ---------- Opções ---------- */
+.opts{display:grid;gap:calc(var(--g)*.6)}
+.opt{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--oh);padding:8px 48px;text-align:center;cursor:pointer;border-radius:14px;border:1px solid var(--line-2);background:var(--card);font-family:var(--ft);font-size:18px;font-weight:400;line-height:1.28;color:var(--tx);transition:border-color .18s,background .18s,transform .18s}
+.opt:hover{border-color:rgba(243,242,238,.55)}
+.opt:active{transform:scale(.99)}
+.opt .key{position:absolute;left:11px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);font-family:var(--ft);font-size:18px;font-weight:400;color:var(--tx-3)}
+.opt .tick{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center}
+.opts.multi .tick{border-radius:6px}
+.opt .tick svg{width:14px;height:14px;opacity:0;color:#0c0f16}
+.opt[aria-pressed="true"]{border-color:var(--ac);background:rgba(243,242,238,.08)}
+.opt[aria-pressed="true"] .key,.opt[aria-pressed="true"] .tick{background:var(--ac);border-color:var(--ac);color:#0c0f16}
+.opt[aria-pressed="true"] .tick svg{opacity:1}
+.opts.locked .opt:not([aria-pressed="true"]){opacity:.4}
+.opts.multi .opt{padding-left:16px}
+.eco{position:absolute;z-index:5;left:50%;bottom:14px;width:min(calc(var(--col) - 32px),calc(100% - 32px));padding:14px 16px;border-radius:14px;background:#161b27;border:1px solid var(--line-2);border-top:2px solid var(--ac);box-shadow:0 18px 40px -14px rgba(0,0,0,.9);font-size:19px;line-height:1.38;text-align:center;opacity:0;transform:translate(-50%,14px);transition:opacity .3s,transform .3s;pointer-events:none}
+.eco.on{opacity:1;transform:translate(-50%,0)}
+.eco:empty{display:none}
+
+/* ---------- Abertura ---------- */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--g)*.6)}
+.card-opt{display:grid;place-items:center;min-height:var(--oh);padding:8px 8px;border-radius:14px;border:1px solid var(--line-2);background:var(--card);cursor:pointer;font-family:var(--ft);font-size:18px;font-weight:400;line-height:1.2;transition:border-color .18s,background .18s,transform .18s}
+.card-opt:hover{border-color:var(--ac);transform:translateY(-2px)}
+.card-opt[aria-pressed="true"]{border-color:var(--ac);background:rgba(243,242,238,.1)}
+.fatos{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-family:var(--ft);font-size:18px;font-weight:300;color:var(--tx-2)}
+.fatos span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);margin-right:8px;vertical-align:3px}
+.selo{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 14px;border-top:1px solid var(--line);text-align:left}
+.selo img{flex:none;width:calc(var(--im)*58px);height:calc(var(--im)*58px);border-radius:50%;object-fit:cover;border:1px solid var(--line-2)}
+.selo b{display:block;font-family:var(--ft);font-weight:500;font-size:18px;line-height:1.2}
+.selo span{display:block;font-size:18px;color:var(--tx-3);line-height:1.25}
+
+/* ---------- Telas de autoridade ---------- */
+/* Foto com o nome por cima, fundindo na sombra */
+.banner{position:relative;width:100%;height:calc(var(--im)*clamp(190px,30vh,260px));border-radius:18px;overflow:hidden;background:#0a0d13}
+.banner img{width:100%;height:100%;object-fit:cover}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,15,22,0) 38%,rgba(12,15,22,.92) 100%)}
+.banner .leg{position:absolute;z-index:2;left:0;right:0;bottom:12px;display:grid;gap:2px;padding:0 14px}
+.banner .leg b{font-family:var(--ft);font-weight:500;font-size:calc(var(--hs)*24px);line-height:1.1}
+.banner .leg span{font-size:18px;color:var(--tx-2);line-height:1.25}
+/* Frases das famílias */
+.vozes{display:grid;gap:calc(var(--g)*.7);width:100%}
+.voz{position:relative;padding:calc(var(--g)*.9) 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:21px;font-style:italic;line-height:1.32;color:var(--tx)}
+.voz::before{content:"\201C";position:absolute;left:12px;top:-4px;font-family:var(--ft);font-size:44px;font-style:normal;line-height:1;color:var(--line-2)}
+.fonte{font-size:18px;color:var(--tx-3);line-height:1.35}
+/* Lista com marca de verificação */
+.passos{list-style:none;margin:0;padding:0;display:grid;gap:calc(var(--g)*.55);width:100%}
+.passos li{display:flex;align-items:center;justify-content:center;gap:10px;padding:calc(var(--g)*.6) 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:19px;line-height:1.3;color:var(--tx-2)}
+.passos li i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ac);color:#0c0f16}
+.passos li i svg{width:13px;height:13px}
+.passos li b{color:var(--tx)}
+/* Artigo ou matéria com link */
+.doc{display:grid;gap:4px;width:100%;padding:calc(var(--g)*.85) 16px;border-radius:14px;border:1px solid var(--line-2);background:linear-gradient(180deg,#171c28,#121722);text-decoration:none;transition:border-color .2s}
+.doc:hover{border-color:var(--ac)}
+.doc .q{font-family:var(--ft);font-size:18px;font-weight:400;color:var(--tx-3);letter-spacing:.02em}
+.doc .q b{color:var(--tx);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.doc .t{font-size:20px;font-style:italic;line-height:1.3;color:var(--tx)}
+.doc .p{font-size:18px;color:var(--tx-3);line-height:1.3}
+.docs{display:grid;gap:calc(var(--g)*.6);width:100%}
+/* Veículos de imprensa */
+.veiculos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;padding:calc(var(--g)*.8) 10px;border-block:1px solid var(--line)}
+.veiculos span{font-family:var(--ft);font-size:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-2);white-space:nowrap}
+/* Números */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;width:100%;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.nums div{display:grid;gap:3px;justify-items:center;align-content:center;padding:calc(var(--g)*.75) 6px;background:var(--bg)}
+.nums b{font-family:var(--ft);font-size:calc(var(--hs)*25px);font-weight:500;line-height:1.05;color:var(--tx);letter-spacing:-.02em;white-space:nowrap}
+.nums span{font-size:18px;color:var(--tx-3);line-height:1.2}
+/* Citação do manifesto */
+.cita{font-size:21px;font-style:italic;line-height:1.35;color:var(--tx)}
+.cita small{display:block;margin-top:4px;font-family:var(--ft);font-style:normal;font-size:18px;font-weight:300;color:var(--tx-3)}
+
+/* ---------- Formulário ---------- */
+.form{display:grid;gap:var(--g);width:100%}
+.field{display:grid;gap:6px;text-align:center}
+.field label{font-family:var(--ft);font-size:18px;font-weight:400;color:var(--tx-2)}
+.inp{width:100%;min-height:56px;padding:0 16px;border-radius:14px;border:1px solid var(--line-2);background:#0f131c;color:var(--tx);font:400 20px var(--ft);text-align:center;transition:border-color .2s}
+.inp::placeholder{color:#5f677a}
+.inp:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(243,242,238,.12)}
+.inp[aria-invalid="true"]{border-color:var(--err)}
+.err{font-size:18px;color:var(--err)}
+.priv{display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;color:var(--tx-3);line-height:1.35}
+.priv svg{flex:none;width:18px;height:18px}
+
+/* ---------- Análise ---------- */
+.ring{position:relative;width:calc(var(--im)*120px);height:calc(var(--im)*120px);margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring .r-bg{stroke:var(--line)}
+.ring .r-fg{stroke:var(--ac);stroke-linecap:round;stroke-dasharray:364.4;stroke-dashoffset:364.4;transition:stroke-dashoffset .3s linear}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--ft);font-size:26px;font-weight:400}
+.checks{list-style:none;margin:0 auto;padding:0;display:grid;gap:10px;width:100%}
+.checks li{display:flex;justify-content:center;gap:10px;align-items:center;font-family:var(--ft);font-size:18px;font-weight:300;color:#596173;transition:color .3s}
+.checks li i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;transition:all .3s}
+.checks li i svg{width:12px;height:12px;opacity:0;color:#0c0f16}
+.checks li.doing,.checks li.done{color:var(--tx)}
+.checks li.doing i{border-color:var(--ac);border-top-color:transparent;animation:spin .8s linear infinite}
+.checks li.done i{background:var(--ac);border-color:var(--ac)}
+.checks li.done i svg{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Resultado ---------- */
+.fase{display:grid;gap:4px;justify-items:center;padding:calc(var(--g)*1.1) 16px;border-radius:18px;background:var(--ac);color:#0c0f16}
+.fase .tag{color:#4b5263}
+.fase .tag::before,.fase .tag::after{background:#b9bcc4}
+.fase h2{font-size:calc(var(--hs)*clamp(26px,7vw,30px))}
+.fase p{font-size:19px;line-height:1.32;color:#2b3140}
+.analisar{list-style:none;margin:0;padding:0;display:grid;gap:calc(var(--g)*.55);width:100%;counter-reset:n}
+.analisar li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;padding:calc(var(--g)*.65) 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:19px;line-height:1.3;text-align:left;color:var(--tx-2)}
+.analisar li::before{counter-increment:n;content:counter(n);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);font-family:var(--ft);font-size:18px;color:var(--tx)}
+.h-sec{font-family:var(--ft);font-size:18px;font-weight:400;color:var(--tx-3);letter-spacing:.04em;text-transform:uppercase}
+.aviso{padding:calc(var(--g)*.7) 14px;border-left:2px solid var(--ac);background:rgba(243,242,238,.05);border-radius:0 12px 12px 0;font-size:19px;line-height:1.35;color:var(--tx-2);text-align:center}
+
+/* Última tela */
+.rosto{width:calc(var(--im)*104px);height:calc(var(--im)*104px);margin:0 auto;border-radius:50%;object-fit:cover;border:1px solid var(--line-2);box-shadow:0 0 0 6px rgba(243,242,238,.05)}
+.quem{display:grid;gap:2px}
+.quem b{font-family:var(--ft);font-size:20px;font-weight:500}
+.quem span{font-size:18px;color:var(--tx-3)}
+.zap{background:var(--zap);color:#03200c;box-shadow:0 14px 34px -16px rgba(37,211,102,.6)}
+.zap:hover{background:#2fe072}
+.msgbox{width:100%;text-align:center}
+.msgbox summary{cursor:pointer;font-family:var(--ft);font-size:18px;color:var(--tx-2);text-decoration:underline;text-underline-offset:.3em;text-decoration-color:var(--line-2);list-style:none}
+.msgbox summary::-webkit-details-marker{display:none}
+.msg{margin-top:8px;padding:14px;border-radius:14px;background:#0b141a;border:1px solid #1f2c33;font-family:var(--ft);font-size:18px;font-weight:300;line-height:1.42;color:#e9edef;white-space:pre-line;text-align:left}
+.rodape{font-size:18px;color:var(--tx-3);line-height:1.35}
+
+@media (max-width:360px){
+  .opt{padding-left:42px;padding-right:42px}
+  .marca span{display:none}
+}
+/* Celular deitado: coluna larga e conteúdo em colunas, para não rolar */
+@media (orientation:landscape) and (max-height:520px){
+  :root{--col:820px;--top-h:46px}
+  .back{width:36px;height:36px}
+  .screen{padding-block:8px}
+  .opts,.docs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opt{padding-left:44px;padding-right:40px}
+  .opts.multi .opt{padding-left:14px}
+  .cards,.vozes,.passos,.analisar{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .voz{font-size:19px;padding:10px 12px 10px 16px}
+  .passos li{font-size:18px}
+  .form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form>.btn{grid-column:1/-1}
+  .tela-felipe{grid-template-columns:minmax(0,30%) minmax(0,1fr);column-gap:18px;align-items:center}
+  .tela-felipe>*{grid-column:2}
+  .tela-felipe>.banner{grid-column:1;grid-row:1 / span 5;height:auto;min-height:210px;align-self:stretch}
+  .tela-felipe>.banner img{position:absolute;inset:0}
+  .banner img{object-position:50% 22%}
+  .tela-whats{grid-template-columns:auto minmax(0,1fr);column-gap:20px;text-align:left;justify-items:start}
+  .tela-whats>*{grid-column:2}
+  .tela-whats>.rosto{grid-column:1;grid-row:1 / span 3;align-self:center}
+  .tela-whats>.small,.tela-whats>.btn{grid-column:1/-1}
+  .tela-whats>.small{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap topo-row">
+    <div class="marca"><img class="simb" src="img/simbolo.svg" alt="" width="25" height="26"><img class="nome" src="img/haas.svg" alt="HAAS" width="71" height="15"><span>Defesa criminal</span></div>
+    <div class="prog" id="prog" hidden>
+      <button class="back" id="back" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="bar" id="bar" role="progressbar" aria-label="Progresso do diagnóstico" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+      <span class="prog-label" id="progLabel"></span>
+    </div>
+  </div>
+</header>
+
+<main class="stage" id="stage" aria-live="polite"></main>
+
+<script>
+(function(){
+'use strict';
+
+/* ======================= CONFIG ======================= */
+var CONFIG = {
+  whatsapp: '5551981079736',   // WhatsApp do escritório (o mesmo do site haasadvocacia.com.br)
+  gtmId: '',                   // preencher com o GTM do Felipe quando a campanha for configurada
+  metaPixelId: '',             // preencher com o Pixel do Felipe (o acesso foi passado ao Gustavo)
+  webhookUrl: ''               // receptor da planilha (ver integracao-sheets/apps-script-quiz-defesa.gs). Vazio = não grava.
+};
+/* ?teste=1: não grava na planilha nem dispara eventos. ?teste=planilha: grava na planilha, mas não dispara eventos. */
+var TESTE_PLANILHA = /[?&]teste=planilha\b/.test(location.search);
+var TESTE = TESTE_PLANILHA || /[?&]teste=1\b/.test(location.search);
+
+window.dataLayer = window.dataLayer || [];
+if(!TESTE && CONFIG.gtmId){
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',CONFIG.gtmId);
+}
+if(!TESTE && CONFIG.metaPixelId){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', CONFIG.metaPixelId); fbq('track','PageView');
+}
+
+var ORIGEM = {};
+try{ var qs=new URLSearchParams(location.search); ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){ if(qs.get(k)) ORIGEM[k]=qs.get(k); }); }catch(e){}
+
+/* ======================= ESTADO ======================= */
+var S = {i:0, a:{}, nome:'', whats:'', iniciou:false};
+var stage = document.getElementById('stage');
+var lock = false;
+
+/* ======================= TEXTOS QUE MUDAM COM A PESSOA ======================= */
+/* Quem está preso define "seu marido", "sua filha"... e o gênero das palavras (preso/presa). */
+function quem(){ var i=S.a.quem; return (i==null)?null:P.quem.opts[i]; }
+function ref(){ var q=quem(); return q?q.ref:'seu familiar'; }
+function deRef(){ var q=quem(); return q?q.de:'do seu familiar'; }
+function Ref(){ var r=ref(); return r.charAt(0).toUpperCase()+r.slice(1); }
+/* g('preso') -> preso, presa ou preso(a) */
+function g(w){ var q=quem(), gen=q?q.g:'x'; if(gen==='a') return w.replace(/o$/,'a'); if(gen==='x') return w+'(a)'; return w; }
+function lab(o){ return typeof o.l==='function' ? o.l() : o.l; }
+function tit(q){ return typeof q.t==='function' ? q.t() : q.t; }
+
+/* ======================= PERGUNTAS ======================= */
+var P = {
+  quem:{t:'Quem está preso?', opts:[
+    {l:'Meu marido', ref:'seu marido', de:'do seu marido', g:'o', v:'marido'},
+    {l:'Minha esposa', ref:'sua esposa', de:'da sua esposa', g:'a', v:'esposa'},
+    {l:'Meu filho', ref:'seu filho', de:'do seu filho', g:'o', v:'filho'},
+    {l:'Minha filha', ref:'sua filha', de:'da sua filha', g:'a', v:'filha'},
+    {l:'Pai, mãe ou irmão', ref:'seu familiar', de:'do seu familiar', g:'x', v:'familiar'},
+    {l:'Outra pessoa', ref:'essa pessoa', de:'dessa pessoa', g:'a', v:'outra'}]},
+  situacao:{t:function(){ return 'Em que situação '+ref()+' está hoje?'; }, opts:[
+    {l:function(){ return 'Foi '+g('preso')+' em flagrante, há poucos dias'; }, s:'Prisão em flagrante', k:'flagrante',
+      eco:'Depois do flagrante, a audiência de custódia deve acontecer em até 24 horas. É o primeiro momento para pedir a liberdade.'},
+    {l:function(){ return 'Está '+g('preso')+', esperando o julgamento'; }, s:'Preso aguardando julgamento', k:'preventiva'},
+    {l:function(){ return 'Já foi '+g('condenado')+' e segue '+g('preso'); }, s:'Condenado e preso', k:'condenado',
+      eco:'Depois da sentença, o prazo para apelar é de 5 dias. E ainda podem caber outros recursos.'},
+    {l:function(){ return 'Está '+g('solto')+', mas responde a processo'; }, s:'Solto, respondendo a processo', k:'solto'}]},
+  tempo:{t:function(){ return 'Há quanto tempo '+ref()+' está '+g('preso')+'?'; }, opts:[
+    {l:'Menos de 1 mês', s:'menos de 1 mês', k:0},
+    {l:'De 1 a 3 meses', s:'1 a 3 meses', k:1},
+    {l:'De 3 meses a 1 ano', s:'3 meses a 1 ano', k:2, eco90:1},
+    {l:'Mais de 1 ano', s:'mais de 1 ano', k:3, eco90:1}]},
+  advogado:{t:function(){ return 'Hoje, quem cuida da defesa '+deRef()+'?'; }, opts:[
+    {l:'Um advogado particular', s:'Advogado particular', k:'particular'},
+    {l:'A Defensoria Pública', s:'Defensoria Pública', k:'defensoria'},
+    {l:'Ninguém, ainda', s:'Ninguém ainda', k:'ninguem',
+      eco:'Sem defesa, os prazos do processo correm do mesmo jeito. Quanto antes um advogado entra, melhor.'},
+    {l:'Não sei dizer', s:'Não sabe', k:'naosei'}]},
+  sinais:{t:'O que você sente sobre a defesa até aqui?', sub:'Marque tudo o que se aplica.', multi:true, nenhum:5, opts:[
+    {l:'Demora para responder, ou some', s:'demora para responder'},
+    {l:'Ninguém me explica o que está acontecendo', s:'falta de explicação'},
+    {l:'Na audiência, quase não falou', s:'pouca atuação na audiência'},
+    {l:'Faz tempo e nada muda', s:'o caso parado'},
+    {l:'Não sei o que já foi feito', s:'não saber o que já foi feito'},
+    {l:'Nenhuma. Quero só uma segunda opinião', s:'nenhuma'}]},
+  acusacao:{t:function(){ return 'Qual é a acusação contra '+ref()+'?'; }, opts:[
+    {l:'Homicídio ou tentativa', s:'Homicídio ou tentativa', k:'vida', juri:1,
+      eco:'Crimes contra a vida são julgados no Tribunal do Júri, o centro do trabalho do Felipe.'},
+    {l:'Tráfico ou drogas', s:'Tráfico ou drogas', k:'drogas'},
+    {l:'Roubo, furto ou golpe', s:'Roubo, furto ou golpe', k:'patrimonio'},
+    {l:'Acusação de natureza sexual', s:'Acusação de natureza sexual', k:'sexual'},
+    {l:'Lavagem de dinheiro ou crime econômico', s:'Lavagem de dinheiro ou crime econômico', k:'economico'},
+    {l:'Outra, ou ainda não sei', s:'Outra ou não sabe', k:'outra'}]},
+  peso:{t:'Para a família, o que pesa mais agora?', opts:[
+    {l:'Não saber o que está acontecendo', s:'não saber o que está acontecendo'},
+    {l:function(){ var k=(opt('situacao')||{}).k; return k==='solto' ? 'O medo de uma prisão' : 'Ver o tempo passar com '+ref()+' '+g('preso'); }, s:'o tempo passando'},
+    {l:'O medo de uma condenação', s:'o medo de uma condenação'},
+    {l:'Não saber em quem confiar', s:'não saber em quem confiar'}]},
+  estado:{t:'Onde corre o processo?', opts:[
+    {l:'Rio Grande do Sul', s:'Rio Grande do Sul', k:'RS'},
+    {l:'Santa Catarina ou Paraná', s:'Santa Catarina ou Paraná', k:'SC/PR', eco:'O Felipe atua em todo o país. Já conduziu defesas no RS, SC, PR, SP, RJ, TO e DF.'},
+    {l:'São Paulo ou Rio de Janeiro', s:'São Paulo ou Rio de Janeiro', k:'SP/RJ', eco:'O Felipe atua em todo o país. Já conduziu defesas no RS, SC, PR, SP, RJ, TO e DF.'},
+    {l:'Distrito Federal ou outro estado', s:'DF ou outro estado', k:'outro', eco:'O Felipe atua em todo o país. Já conduziu defesas no RS, SC, PR, SP, RJ, TO e DF.'}]},
+  prontidao:{t:'Quando você pode conversar com o Felipe sobre o caso?', opts:[
+    {l:'Agora mesmo. É urgente.', s:'Agora, é urgente', k:'agora'},
+    {l:'Hoje ou amanhã', s:'Hoje ou amanhã', k:'hoje'},
+    {l:'Nesta semana', s:'Nesta semana', k:'semana'},
+    {l:'Só estou me informando', s:'Só se informando', k:'info'}]}
+};
+var QORDER = ['quem','situacao','tempo','advogado','sinais','acusacao','peso','estado','prontidao'];
+var FLOW = ['intro','situacao','tempo','vozes','advogado','sinais','troca','acusacao','felipe','peso','imprensa','estado','prontidao','contato','analise','resultado','whats'];
+var CASES = ['vozes','troca','felipe','imprensa'];
+
+/* Telas que só aparecem para quem precisa delas */
+function pula(id){
+  var s=(opt('situacao')||{}).k, a=(opt('advogado')||{}).k;
+  if(id==='tempo') return s==='flagrante' || s==='solto';
+  if(id==='sinais') return a==='ninguem';
+  return false;
+}
+
+/* ======================= ÍCONES ======================= */
+var IC = {
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px;display:inline;vertical-align:-1px;margin-left:4px"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  zap:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>'
+};
+
+/* ======================= UTILIDADES ======================= */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function $(sel,root){return (root||document).querySelector(sel);}
+function $$(sel,root){return Array.prototype.slice.call((root||document).querySelectorAll(sel));}
+function reduz(){return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;}
+function primeiro(n){n=String(n||'').trim().split(/\s+/)[0]||'';return n.charAt(0).toUpperCase()+n.slice(1).toLowerCase();}
+function listaPt(arr){if(arr.length<2)return arr.join('');return arr.slice(0,-1).join(', ')+' e '+arr[arr.length-1];}
+function digits(v){return (v||'').replace(/\D/g,'');}
+function opt(id){var i=S.a[id];return (i==null||!P[id].opts[i])?null:P[id].opts[i];}
+
+function track(name, params){
+  params = params || {};
+  try{ (window.dataLayer=window.dataLayer||[]).push(Object.assign({event:name},params)); }catch(e){}
+  if(TESTE) return;
+  var META = {quiz_inicio:'ViewContent', quiz_concluido:'CompleteRegistration', lead_qualificado:'Lead', whatsapp_clique:'Contact'};
+  try{ if(typeof window.fbq==='function'){ if(META[name]) fbq('track',META[name],params); else fbq('trackCustom',name,params);} }catch(e){}
+}
+
+/* ======================= PROGRESSO ======================= */
+var progEl=$('#prog'), barI=$('#bar i'), barEl=$('#bar'), labelEl=$('#progLabel'), backEl=$('#back');
+function progresso(){
+  var id=FLOW[S.i], mostra = S.i>0 && id!=='analise';
+  progEl.hidden=!mostra; document.body.classList.toggle('com-prog', mostra);
+  if(!mostra) return;
+  var pct=Math.round(S.i/(FLOW.length-1)*100);
+  barI.style.width=pct+'%'; barEl.setAttribute('aria-valuenow',pct);
+  var qs=QORDER.filter(function(q){ return !pula(q); }), n=qs.indexOf(id);
+  if(n>=0) labelEl.innerHTML='<b>'+(n+1)+'</b>/'+qs.length;
+  else if(id==='contato') labelEl.innerHTML='<b>Quase lá</b>';
+  else if(id==='resultado'||id==='whats') labelEl.innerHTML='<b>Resultado</b>';
+  else labelEl.innerHTML='<b>Saiba mais</b>';
+  backEl.disabled = id==='resultado';
+}
+backEl.addEventListener('click', function(){ if(!lock) voltar(); });
+
+/* ======================= NAVEGAÇÃO ======================= */
+function mostrar(dir){
+  var id=FLOW[S.i];
+  document.body.classList.toggle('tela-case', CASES.indexOf(id)>=0);
+  var html = TELAS[id] ? TELAS[id]() : TELAS.pergunta(id);
+  stage.innerHTML='<section class="screen s-'+id+(dir?(dir<0?' enter-back':' enter'):'')+'"><div class="wrap">'+html+'</div></section><p class="eco" id="eco" role="status"></p>';
+  progresso();
+  if(LIGAR[id]) LIGAR[id](); else if(P[id]) ligarPergunta(id);
+  encaixar();
+  $$('img',stage).forEach(function(im){ if(!im.complete) im.addEventListener('load', encaixarDepois, {once:true}); });
+  var h=$('h1',stage);
+  if(h && dir){ h.setAttribute('tabindex','-1'); try{h.focus({preventScroll:true});}catch(e){} }
+  track('quiz_etapa',{etapa:id, posicao:S.i});
+}
+/* Sem rolagem: se a tela não couber, compacta em até 4 níveis. */
+function encaixar(){
+  var sc=$('.screen',stage), t=sc && $('.tela',sc), b=document.body;
+  b.classList.remove('fit1','fit2','fit3','fit4');
+  if(!t) return;
+  var cs=getComputedStyle(sc);
+  function cabe(){ return t.getBoundingClientRect().height <= sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 1; }
+  for(var n=1; n<=4 && !cabe(); n++) b.classList.add('fit'+n);
+}
+var tEnc=null;
+function encaixarDepois(){ clearTimeout(tEnc); tEnc=setTimeout(encaixar, 60); }
+window.addEventListener('resize', function(){
+  var a=document.activeElement;
+  if(a && a.tagName==='INPUT') return;   // teclado do celular abrindo: não mexe
+  encaixarDepois();
+});
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(encaixar);
+  if(document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', encaixarDepois);
+}
+function avancar(){
+  do { S.i=Math.min(S.i+1,FLOW.length-1); } while(S.i<FLOW.length-1 && pula(FLOW[S.i]));
+  mostrar(1);
+}
+function voltar(){
+  if(S.i<=0) return;
+  do { S.i--; } while(S.i>0 && (pula(FLOW[S.i]) || FLOW[S.i]==='analise'));
+  mostrar(-1);
+}
+function seguir(){ var b=$('#go',stage); if(b) b.addEventListener('click', avancar); }
+function botao(txt,id){ return '<button type="button" class="btn" id="'+(id||'go')+'">'+esc(txt||'Continuar')+IC.arrow+'</button>'; }
+
+/* ======================= PERGUNTAS ======================= */
+function optHtml(id,o,i,multi){
+  var sel = multi ? (S.a[id]||[]).indexOf(i)>=0 : S.a[id]===i;
+  var tick='<span class="tick" aria-hidden="true">'+IC.check+'</span>';
+  if(multi) return '<button type="button" class="opt" data-i="'+i+'" aria-pressed="'+sel+'"><span>'+esc(lab(o))+'</span>'+tick+'</button>';
+  return '<button type="button" class="opt" data-i="'+i+'" aria-pressed="'+sel+'"><span class="key" aria-hidden="true">'+String.fromCharCode(65+i)+'</span><span>'+esc(lab(o))+'</span>'+tick+'</button>';
+}
+var TELAS={}, LIGAR={};
+TELAS.pergunta=function(id){
+  var q=P[id];
+  return '<div class="tela q"><h1 class="h-q">'+esc(tit(q))+'</h1>'+(q.sub?'<p class="sub x">'+esc(q.sub)+'</p>':'')+
+    '<div class="opts'+(q.multi?' multi':'')+'" role="group" aria-label="Opções de resposta">'+q.opts.map(function(o,i){return optHtml(id,o,i,q.multi);}).join('')+'</div>'+
+    (q.multi?botao('Continuar'):'')+'</div>';
+};
+/* Eco de algumas respostas: frase curta e informativa que aparece antes de seguir */
+function ecoDe(id,o){
+  if(id==='tempo') return (o.eco90 && (opt('situacao')||{}).k==='preventiva') ? 'A lei manda o juiz revisar a necessidade da prisão preventiva a cada 90 dias. A defesa pode cobrar essa revisão.' : '';
+  return o.eco||'';
+}
+function ligarPergunta(id){
+  var q=P[id], box=$('.opts',stage), go=$('#go',stage);
+  function atualiza(){ if(go) go.disabled=!(S.a[id]||[]).length; }
+  $$('.opt',stage).forEach(function(b){
+    b.addEventListener('click', function(){
+      var i=+b.dataset.i;
+      if(q.multi){
+        var arr=(S.a[id]||[]).slice(), k=arr.indexOf(i);
+        if(q.nenhum!=null && i===q.nenhum) arr = k>=0?[]:[i];
+        else { var n=arr.indexOf(q.nenhum); if(n>=0) arr.splice(n,1); k=arr.indexOf(i); if(k>=0) arr.splice(k,1); else arr.push(i); }
+        S.a[id]=arr;
+        $$('.opt',stage).forEach(function(x){ x.setAttribute('aria-pressed', arr.indexOf(+x.dataset.i)>=0); });
+        atualiza(); return;
+      }
+      if(lock) return; lock=true;
+      S.a[id]=i;
+      $$('.opt',stage).forEach(function(x){ x.setAttribute('aria-pressed', x===b); });
+      box.classList.add('locked');
+      var eco=ecoDe(id,q.opts[i]), e=$('#eco',stage);
+      if(eco){ e.textContent=eco; setTimeout(function(){ e.classList.add('on'); }, 20); }
+      track('quiz_resposta',{pergunta:id, resposta:q.opts[i].k||q.opts[i].v||q.opts[i].s||lab(q.opts[i])});
+      setTimeout(function(){ lock=false; avancar(); }, eco?(reduz()?1400:2600):420);
+    });
+  });
+  if(go){ atualiza(); go.addEventListener('click', function(){ if((S.a[id]||[]).length){ track('quiz_resposta',{pergunta:id, resposta:(S.a[id]||[]).length+' itens'}); avancar(); } }); }
+}
+
+/* ======================= TELAS ======================= */
+/* Abertura + pergunta 1 (quem está preso) */
+TELAS.intro=function(){
+  var cards=P.quem.opts.map(function(o,i){ return '<button type="button" class="card-opt" data-i="'+i+'" aria-pressed="'+(S.a.quem===i)+'">'+esc(o.l)+'</button>'; }).join('');
+  return '<div class="tela">'+
+    '<p class="tag x">Diagnóstico da defesa</p>'+
+    '<h1 class="h1">Alguém da sua família está preso <em>e a defesa não anda?</em></h1>'+
+    '<p class="lead x2">Responda poucas perguntas e entenda em que fase o caso está e o que ainda pode ser analisado.</p>'+
+    '<div class="fatos x"><span>2 minutos</span><span>Com sigilo</span><span>Resultado na hora</span></div>'+
+    '<div role="group" aria-labelledby="q1t" style="display:grid;gap:calc(var(--g)*.7)"><h2 id="q1t" class="h-q" style="font-size:calc(var(--hs)*22px)">'+esc(P.quem.t)+'</h2><div class="cards">'+cards+'</div></div>'+
+    '<div class="selo"><img src="img/felipe-rosto.webp" alt="Felipe Raúl Haas" width="58" height="58"><div><b>Felipe Raúl Haas</b><span>Advogado criminalista</span><span>OAB/RS 107.991</span></div></div>'+
+  '</div>';
+};
+LIGAR.intro=function(){
+  $$('.card-opt',stage).forEach(function(b){
+    b.addEventListener('click', function(){
+      if(lock) return; lock=true;
+      S.a.quem=+b.dataset.i;
+      $$('.card-opt',stage).forEach(function(x){ x.setAttribute('aria-pressed', x===b); });
+      if(!S.iniciou){ S.iniciou=true; track('quiz_inicio',{quem:P.quem.opts[S.a.quem].v}); }
+      setTimeout(function(){ lock=false; avancar(); }, 320);
+    });
+  });
+};
+
+/* Tela de identificação: frases que as famílias dizem ao Felipe (ditas por ele na reunião de start) */
+TELAS.vozes=function(){
+  return '<div class="tela">'+
+    '<p class="tag x">Você não está só</p>'+
+    '<h1 class="h-case">O que o Felipe mais ouve <em>na primeira conversa:</em></h1>'+
+    '<div class="vozes">'+
+      '<p class="voz">Estou com esse advogado, mas ele é muito ruim. Eu continuo preso.</p>'+
+      '<p class="voz">Na audiência, o advogado não perguntou nada.</p>'+
+      '<p class="voz x2">O meu advogado não está fazendo nada.</p>'+
+    '</div>'+
+    '<p class="fonte x">O que famílias e clientes contam ao Felipe ao procurar o escritório.</p>'+
+    botao('Continuar')+
+  '</div>';
+};
+LIGAR.vozes=seguir;
+
+/* Troca de advogado: é possível em qualquer fase + artigo do Felipe sobre o tema */
+TELAS.troca=function(){
+  var nenhum=(opt('advogado')||{}).k==='ninguem';
+  var h = nenhum
+    ? 'A família pode contratar a defesa <em>mesmo com '+esc(ref())+' '+esc(g('preso'))+'.</em>'
+    : 'A defesa pode ser trocada em qualquer fase. <em>Inclusive agora.</em>';
+  if((opt('situacao')||{}).k==='solto' && nenhum) h='Ainda dá tempo de organizar a defesa <em>antes dos próximos prazos.</em>';
+  return '<div class="tela">'+
+    '<p class="tag x">'+(nenhum?'Como contratar':'Trocar de advogado')+'</p>'+
+    '<h1 class="h-case">'+h+'</h1>'+
+    '<ul class="passos">'+
+      '<li><i>'+IC.check+'</i><span>Basta uma <b>nova procuração</b>.</span></li>'+
+      '<li><i>'+IC.check+'</i><span>A <b>família</b> faz o primeiro contato.</span></li>'+
+      '<li class="x2"><i>'+IC.check+'</i><span>O processo é <b>revisado do início</b>.</span></li>'+
+    '</ul>'+
+    (nenhum?'':'<a class="doc x" href="https://www.migalhas.com.br/depeso/454327/substituicao-da-defesa-e-reabertura-do-art-422-no-juri" target="_blank" rel="noopener">'+
+      '<span class="q"><b>Migalhas</b> · artigo do Felipe · 24/04/2026'+IC.ext+'</span>'+
+      '<span class="t">Substituição da defesa e reabertura do art. 422 no júri</span>'+
+    '</a>')+
+    botao('Continuar')+
+  '</div>';
+};
+LIGAR.troca=seguir;
+
+/* Quem é o Felipe: foto, manifesto e trajetória (sem números de casos ganhos) */
+TELAS.felipe=function(){
+  var juri=(opt('acusacao')||{}).juri;
+  var ponte = juri
+    ? 'Crime contra a vida vai a Júri. <b>E o Júri é o centro do trabalho do Felipe.</b>'
+    : 'Do flagrante ao recurso, <b>com foco no Tribunal do Júri.</b>';
+  return '<div class="tela tela-felipe">'+
+    '<p class="tag x">Quem vai ler o caso</p>'+
+    '<figure class="banner"><img src="img/felipe-poltrona.webp" alt="Felipe Raúl Haas sentado em poltrona de couro, em ambiente escuro" style="object-position:50% 34%"><figcaption class="leg"><b>Felipe Raúl Haas</b><span>Tribunal do Júri e defesa criminal</span></figcaption></figure>'+
+    '<p class="lead">'+ponte+'</p>'+
+    '<div class="nums x2"><div><b>2016</b><span>formado em Direito</span></div><div><b>2</b><span>pós na área penal</span></div><div><b>17</b><span>artigos no Migalhas em 2026</span></div></div>'+
+    '<p class="cita x">No plenário do Júri, não existe improviso. Existe preparação, presença e a convicção de quem sabe que está no lugar certo.<small>Manifesto HAAS</small></p>'+
+    botao('Continuar')+
+  '</div>';
+};
+LIGAR.felipe=seguir;
+
+/* Imprensa: veículos e duas matérias reais, com aviso de que caso anterior não garante resultado */
+TELAS.imprensa=function(){
+  return '<div class="tela">'+
+    '<p class="tag x">Felipe na imprensa</p>'+
+    '<h1 class="h-case">Casos graves, <em>acompanhados de perto pela imprensa.</em></h1>'+
+    '<div class="veiculos"><span>G1</span><span>O Globo</span><span>Veja</span><span>GZH</span><span>ConJur</span><span class="x2">NSC Total</span><span class="x2">Migalhas</span></div>'+
+    '<div class="docs">'+
+      '<a class="doc" href="https://conjur.com.br/2026-abr-19/prejuizo-a-isonomia-e-a-ampla-defesa-leva-a-cancelamento-de-juri/" target="_blank" rel="noopener">'+
+        '<span class="q"><b>ConJur</b> · 19/04/2026'+IC.ext+'</span>'+
+        '<span class="t">Prejuízo à isonomia e à ampla defesa leva a cancelamento de júri</span>'+
+        '<span class="p">O Felipe atuou na defesa.</span>'+
+      '</a>'+
+      '<a class="doc x" href="https://veja.abril.com.br/brasil/operacao-mira-agencia-de-turismo-que-vendeu-pacotes-com-ingressos-falsos-para-a-copa/" target="_blank" rel="noopener">'+
+        '<span class="q"><b>Veja</b> · 18/05/2026'+IC.ext+'</span>'+
+        '<span class="t">Operação mira agência de turismo que vendeu pacotes com ingressos falsos para a Copa</span>'+
+        '<span class="p">O Felipe assina a nota da defesa.</span>'+
+      '</a>'+
+    '</div>'+
+    '<p class="small">Cada caso é único. Casos anteriores não garantem o resultado de outro.</p>'+
+    botao('Continuar')+
+  '</div>';
+};
+LIGAR.imprensa=seguir;
+
+/* Nome e WhatsApp (o lead vai para a planilha aqui) */
+TELAS.contato=function(){
+  return '<div class="tela">'+
+    '<p class="tag">Diagnóstico pronto</p>'+
+    '<h1 class="h-q">Para quem é o resultado?</h1>'+
+    '<form class="form" id="fLead" novalidate>'+
+      '<div class="field"><label for="inNome">Seu nome</label><input class="inp" id="inNome" name="nome" autocomplete="name" maxlength="60" placeholder="Ex.: Ana Souza" value="'+esc(S.nomeCompleto||'')+'"><p class="err" id="eNome" hidden>Digite o seu nome.</p></div>'+
+      '<div class="field"><label for="inWhats">Seu WhatsApp</label><input class="inp" id="inWhats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(51) 99999-9999" value="'+esc(S.whatsMask||'')+'"><p class="err" id="eWhats" hidden>Digite um WhatsApp válido com DDD.</p></div>'+
+      '<input type="text" name="empresa" id="inEmp" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">'+
+      botao('Ver o resultado')+
+    '</form>'+
+    '<p class="priv x">'+IC.lock+'<span>Seus dados ficam sob sigilo.</span></p>'+
+  '</div>';
+};
+function maskPhone(v){
+  var d=digits(v); if(d.length>11 && d.indexOf('55')===0) d=d.slice(2); d=d.slice(0,11);
+  if(!d.length) return ''; if(d.length<=2) return '('+d; if(d.length<=6) return '('+d.slice(0,2)+') '+d.slice(2);
+  if(d.length<=10) return '('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);
+  return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);
+}
+LIGAR.contato=function(){
+  var f=$('#fLead',stage), n=$('#inNome',stage), w=$('#inWhats',stage), go=$('#go',stage);
+  go.type='submit';
+  w.addEventListener('input', function(){ w.value=maskPhone(w.value); });
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if($('#inEmp',stage).value) return;   // robô
+    var okN = n.value.trim().length>=2, d=digits(w.value), okW=/^[1-9]{2}9?\d{8}$/.test(d)&&(d.length===10||d.length===11);
+    n.setAttribute('aria-invalid',!okN); $('#eNome',stage).hidden=okN;
+    w.setAttribute('aria-invalid',!okW); $('#eWhats',stage).hidden=okW;
+    if(!okN){ n.focus(); return; } if(!okW){ w.focus(); return; }
+    S.nomeCompleto=n.value.trim().replace(/\s+/g,' '); S.nome=primeiro(S.nomeCompleto); S.whats='55'+d; S.whatsMask=w.value;
+    n.blur(); w.blur();
+    S.res=calcular(); enviarLead(); avancar();
+  });
+};
+
+/* Análise (animação). Usa setTimeout, e não requestAnimationFrame, para não travar em aba em segundo plano. */
+TELAS.analise=function(){
+  var itens=['Lendo as suas respostas','Identificando a fase do processo','Conferindo os prazos dessa fase','Separando o que pode ser revisto'];
+  return '<div class="tela"><div class="ring" aria-hidden="true"><svg viewBox="0 0 132 132"><circle class="r-bg" cx="66" cy="66" r="58"/><circle class="r-fg" id="ringFg" cx="66" cy="66" r="58"/></svg><b id="ringN">0%</b></div>'+
+    '<h1 class="h-q">'+esc(S.nome)+', estamos montando o seu diagnóstico.</h1>'+
+    '<ul class="checks">'+itens.map(function(t){return '<li><i>'+IC.check+'</i><span>'+esc(t)+'</span></li>';}).join('')+'</ul></div>';
+};
+LIGAR.analise=function(){
+  var lis=$$('.checks li',stage), fg=$('#ringFg',stage), num=$('#ringN',stage), total=reduz()?1200:4400, t0=Date.now();
+  lock=true;
+  (function frame(){
+    var k=Math.min(1,(Date.now()-t0)/total);
+    fg.style.strokeDashoffset=364.4*(1-k); num.textContent=Math.round(k*100)+'%';
+    lis.forEach(function(li,j){ var a=j/lis.length,b=(j+1)/lis.length; li.className=k>=b?'done':k>=a?'doing':''; });
+    if(k<1) setTimeout(frame,40); else setTimeout(function(){ lock=false; track('quiz_concluido',{fase:S.res.fase, prioridade:S.res.prioridade}); avancar(); },350);
+  })();
+};
+
+/* ======================= RESULTADO ======================= */
+/* Orientação geral por fase, com os prazos da lei (CPP). Nunca promete resultado. */
+function fases(){
+  var preso=g('preso'), t=opt('tempo');
+  return {
+    flagrante:{n:'Prisão em flagrante', d:Ref()+' foi '+preso+' há poucos dias.', h:'nesta fase, cada hora conta.',
+      itens:['Audiência de custódia, em até 24 horas','Liberdade provisória ou relaxamento da prisão','Medidas no lugar da prisão, como a tornozeleira']},
+    preventiva:{n:'Prisão preventiva', d:Ref()+' está '+preso+(t?' há '+t.s:'')+', esperando o julgamento.', h:'a prisão preventiva pode ser revista.',
+      itens:['Revisão da prisão, que a lei exige a cada 90 dias','Pedido de revogação ou habeas corpus','Medidas no lugar da prisão, como a tornozeleira']},
+    condenado:{n:'Depois da condenação', d:Ref()+' foi '+g('condenado')+' e está '+preso+(t?' há '+t.s:'')+'.', h:'ainda existem caminhos depois da sentença.',
+      itens:['Apelação, com prazo de 5 dias','Recursos ao STJ e ao STF, conforme o caso','Revisão criminal, em casos específicos']},
+    solto:{n:'Processo em andamento', d:Ref()+' está '+g('solto')+' e responde a processo.', h:'o que se faz agora pesa no processo.',
+      itens:['Resposta à acusação, em 10 dias da citação','Preparação para audiências e depoimentos','Estratégia antes que os prazos se fechem']}
+  };
+}
+function calcular(){
+  var s=(opt('situacao')||{}).k||'preventiva', pr=(opt('prontidao')||{}).k||'info', preso=s!=='solto';
+  var prioridade = pr==='info' ? 'C' : (preso && (pr==='agora'||pr==='hoje')) ? 'A' : 'B';
+  return {fase:s, prioridade:prioridade, qualificado: pr!=='info'};
+}
+function itensFase(r){
+  var f=fases()[r.fase], it=f.itens.slice();
+  if((opt('acusacao')||{}).juri && (r.fase==='preventiva'||r.fase==='solto')) it[2]='Preparação para o Júri: teses e plenário';
+  return it;
+}
+function leituraDefesa(){
+  var a=(opt('advogado')||{}).k, sin=(S.a.sinais||[]).filter(function(i){return i!==P.sinais.nenhum;});
+  if(a==='ninguem') return 'Hoje ninguém faz a defesa. <b>Os prazos correm do mesmo jeito.</b>';
+  if(sin.length) return 'Você apontou '+esc(listaPt(sin.map(function(i){return P.sinais.opts[i].s;})))+'. <b>Uma revisão mostra o que ainda pode ser feito.</b>';
+  return 'Uma segunda opinião mostra <b>o que ainda pode ser feito.</b>';
+}
+TELAS.resultado=function(){
+  var r=S.res||calcular(), f=fases()[r.fase];
+  return '<div class="tela">'+
+    '<div class="fase"><p class="tag x">Fase do caso</p><h2>'+esc(f.n)+'</h2><p class="x2">'+esc(f.d)+'</p></div>'+
+    '<h1 class="h-q">'+esc(S.nome||'Você')+', '+esc(f.h)+'</h1>'+
+    '<p class="h-sec x">O que a defesa pode analisar</p>'+
+    '<ol class="analisar">'+itensFase(r).map(function(t,j){ return '<li'+(j===2?' class="x2"':'')+'>'+esc(t)+'</li>'; }).join('')+'</ol>'+
+    '<p class="aviso x2">'+leituraDefesa()+'</p>'+
+    botao('Ver o próximo passo')+
+    '<p class="small">Orientação geral. Só a leitura do processo mostra o que cabe no caso.</p>'+
+  '</div>';
+};
+LIGAR.resultado=seguir;
+
+/* Última tela: WhatsApp do Felipe com o resumo do caso na mensagem */
+function mensagem(){
+  var q=quem(), s=opt('situacao'), t=opt('tempo'), a=opt('advogado'), c=opt('acusacao'), e=opt('estado'), nenhum=a&&a.k==='ninguem';
+  return 'Olá, Dr. Felipe. Sou '+(S.nomeCompleto||S.nome||'')+' e fiz o diagnóstico da defesa no site.\n\n'+
+    '• Quem: '+(q?q.l:'-')+'\n'+
+    '• Situação: '+(s?s.s:'-')+(t&&!pula('tempo')?' ('+t.s+')':'')+'\n'+
+    '• Defesa hoje: '+(a?a.s:'-')+'\n'+
+    '• Acusação: '+(c?c.s:'-')+'\n'+
+    '• Onde corre o processo: '+(e?e.s:'-')+'\n\n'+
+    (nenhum ? 'Gostaria de conversar sobre a defesa.' : 'Gostaria de uma revisão da defesa.');
+}
+TELAS.whats=function(){
+  var nenhum=(opt('advogado')||{}).k==='ninguem';
+  return '<div class="tela tela-whats">'+
+    '<img class="rosto" src="img/felipe-rosto.webp" alt="Felipe Raúl Haas" width="104" height="104">'+
+    '<div class="quem x2"><b>Felipe Raúl Haas</b><span>Advogado criminalista · OAB/RS 107.991</span></div>'+
+    '<h1 class="h-case">'+(nenhum?'Fale com o Felipe sobre a defesa '+esc(deRef())+'.':'Peça uma revisão da defesa '+esc(deRef())+'.')+'</h1>'+
+    '<p class="lead">A mensagem já vai pronta, com o resumo do caso. <b>O Felipe explica, com franqueza, o que ainda pode ser feito.</b></p>'+
+    '<a class="btn zap" id="btnZap" href="'+esc('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(mensagem()))+'" target="_blank" rel="noopener">'+IC.zap+'Falar com o Felipe</a>'+
+    '<details class="msgbox x"><summary>Ver a mensagem pronta</summary><div class="msg">'+esc(mensagem())+'</div></details>'+
+    '<p class="rodape x">Porto Alegre · Santa Cruz do Sul · atuação em todo o país</p>'+
+    '<p class="small">Conteúdo informativo, sem promessa de resultado (Provimento 205/2021 da OAB).</p>'+
+  '</div>';
+};
+LIGAR.whats=function(){
+  $('#btnZap',stage).addEventListener('click', function(){
+    track('whatsapp_clique',{fase:(S.res||calcular()).fase});
+    if(S.id) postar({id:S.id, nome:S.nomeCompleto, whatsapp:S.whats, etapa:2});   // status "2 · Abriu o WhatsApp"
+  });
+  /* A mensagem aberta pode não caber: ao abrir, deixa a tela rolar só por dentro */
+  var d=$('.msgbox',stage); if(d) d.addEventListener('toggle', encaixarDepois);
+};
+
+/* ======================= LEAD ======================= */
+function leadId(){ if(!S.id) S.id='q'+Date.now().toString(36)+Math.random().toString(36).slice(2,10); return S.id; }
+/* Todas as respostas em uma célula: "Pergunta resposta | Pergunta resposta" */
+function respostasTexto(){
+  return QORDER.filter(function(id){ return !pula(id); }).map(function(id){
+    var q=P[id], a=S.a[id], t='';
+    if(q.multi) t=(a||[]).map(function(i){return lab(q.opts[i]);}).join(', ');
+    else if(a!=null && q.opts[a]) t=lab(q.opts[a]);
+    return t ? tit(q)+' '+t : '';
+  }).filter(Boolean).join(' | ');
+}
+function postar(dados){
+  if((TESTE && !TESTE_PLANILHA) || !CONFIG.webhookUrl) return;
+  try{ fetch(CONFIG.webhookUrl,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)}); }catch(e){}
+}
+function enviarLead(){
+  var r=S.res, q=quem(), sin=(S.a.sinais||[]).map(function(i){return P.sinais.opts[i].s;});
+  var val=function(id){ var o=opt(id); return (o && !pula(id)) ? (o.s||lab(o)) : ''; };
+  var lead={
+    nome:S.nomeCompleto, whatsapp:S.whats,
+    quem:q?q.l:'', situacao:val('situacao'), tempo:val('tempo'), advogado:val('advogado'),
+    sinais:pula('sinais')?'':sin.join(', '), acusacao:val('acusacao'), peso:val('peso'),
+    estado:val('estado'), prontidao:val('prontidao'),
+    prioridade:r.prioridade, qualificado:r.qualificado, fase:fases()[r.fase].n,
+    pagina:location.href.split('#')[0], referrer:document.referrer, data:new Date().toISOString(),
+    origem:'quiz', id:leadId(), etapa:1, respostas:respostasTexto()
+  };
+  Object.keys(ORIGEM).forEach(function(k){ lead[k]=ORIGEM[k]; });
+  try{ window.dataLayer.push({event:'set_user_data', user_data:{phone_number:'+'+S.whats}}); }catch(e){}
+  track(r.qualificado?'lead_qualificado':'lead_nao_qualificado',{fase:r.fase, prioridade:r.prioridade, origem:'quiz'});
+  if(TESTE) console.log('[teste] lead', lead);
+  postar(lead);   // a planilha atualiza a mesma linha pelo ID se a pessoa voltar e reenviar
+}
+
+/* ======================= TECLADO ======================= */
+document.addEventListener('keydown', function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey) return;
+  var t=e.target; if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA')) return;
+  var k=e.key?e.key.toUpperCase():'';
+  if(/^[A-F]$/.test(k)){ var o=$$('.opt, .card-opt',stage).filter(function(x){return !x.closest('.multi');}), i=k.charCodeAt(0)-65; if(o[i]){ e.preventDefault(); o[i].click(); } }
+});
+
+/* ======================= ATALHOS ======================= */
+function exemplo(){
+  S.nome='Ana'; S.nomeCompleto='Ana Souza'; S.whats='5551999999999';
+  S.a={quem:0, situacao:1, tempo:2, advogado:0, sinais:[0,2,3], acusacao:0, peso:1, estado:0, prontidao:0};
+  S.res=calcular(); S.i=FLOW.indexOf('resultado'); mostrar(0);
+}
+/* #tela=imprensa (ou vozes, troca, felipe, contato, whats...) abre direto aquela tela, com as respostas do exemplo */
+function irPara(){
+  var h=location.hash;
+  if(h==='#exemplo'){ exemplo(); return true; }
+  var m=h.match(/^#tela=([\w-]+)$/);
+  if(m && FLOW.indexOf(m[1])>=0){ exemplo(); S.i=FLOW.indexOf(m[1]); mostrar(0); return true; }
+  return false;
+}
+if(!irPara()) mostrar(0);
+window.addEventListener('hashchange', irPara);
+})();
+</script>
+</body>
+</html>
