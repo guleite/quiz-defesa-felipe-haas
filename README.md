@@ -86,17 +86,18 @@ Na tela, tudo aparece em linguagem geral. O resultado avisa que só a leitura do
 | Campo | Situação |
 |---|---|
 | `whatsapp` | 5551981079736 (do site do Felipe) |
-| `webhookUrl` | vazio. Preencher com o endereço `/exec` do Apps Script (ver abaixo) |
+| `webhookUrl` | ligado ao receptor da planilha (ver "Planilha de leads") |
 | `gtmId` / `metaPixelId` | vazios. Preencher quando o cliente passar os IDs |
 | `video` | `null` (tela de vídeo escondida). Ver "Vídeo" |
 | `og:image` / `og:url` | apontam para https://guleite.github.io/quiz-defesa-felipe-haas/ |
 
 ## Planilha de leads
-Código pronto em `../integracao-sheets/apps-script-quiz-defesa.gs` (ainda **não** implantado):
-1. Criar a planilha "Felipe Haas | Quizes" e colar o ID em `PLANILHA_ID` (a aba se chama "Quiz CNH").
-2. Colar o código num projeto Apps Script, rodar `configurar()` uma vez e autorizar.
-3. Implantar → Nova implantação → App da Web, executar como "Eu", acesso "Qualquer pessoa".
-4. Colar o endereço `/exec` em `CONFIG.webhookUrl`.
+**No ar desde 15/12/2026.**
+- Planilha: "Felipe Haas | Quizes", aba "Quiz CNH", na conta da agência (operação concept).
+- Receptor: projeto Apps Script "Felipe Haas | Quizes (receptor)" na mesma conta, implantação "Quiz CNH v1" (App da Web, executa como a agência, acesso "Qualquer pessoa"). O código é `../integracao-sheets/apps-script-quiz-defesa.gs`.
+- Endereço `/exec` já em `CONFIG.webhookUrl`.
+- Para mudar o receptor: colar o código novo no projeto, Implantar → Gerenciar implantações → lápis → Nova versão. O endereço `/exec` continua o mesmo.
+- Se a aba for renomeada, o script cria outra "Quiz CNH". Colunas novas à direita (ex.: "Atendido") podem ser acrescentadas à vontade.
 
 Uma linha por lead, atualizada por etapa (`1 · Deixou o contato`, `2 · Abriu o WhatsApp`). Colunas: o que aconteceu, detalhe, fase, quando, antes/danos, CNH hoje/documentos, CNH para trabalhar, o que mais pesa, quem cuida do caso, quer falar, prazo e prioridade:
 - **A · Urgente**, em qualquer um destes casos:
