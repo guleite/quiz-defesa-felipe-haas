@@ -6,17 +6,22 @@ No ar: https://guleite.github.io/quiz-defesa-felipe-haas/ (repositório `guleite
 Página única (`index.html`), sem dependências, no mesmo formato dos quizzes da Melyssa, do Mario Condes e da Conquer.
 
 ## Fluxo
-1. **Abertura**: "Quem está preso?" (marido, esposa, filho, filha, pai/mãe/irmão, outra pessoa). A resposta ajusta o gênero e o tratamento no resto do quiz ("seu filho está preso", "a defesa da sua esposa").
+1. **Abertura**: foto grande do Felipe e "Quem está preso?" (marido, esposa, filho, filha, pai/mãe/irmão, outra pessoa). A resposta ajusta o gênero e o tratamento no resto do quiz ("seu filho está preso", "a defesa da sua esposa").
 2. **Situação**: flagrante, preventiva, condenado ou solto respondendo a processo.
 3. **Há quanto tempo** (só para prisão preventiva ou condenação).
 4. **Caso · Vozes**: as três frases que o Felipe mais ouve das famílias (briefing da reunião de start).
 5. **Defesa hoje**: advogado particular, Defensoria, ninguém ou não sei.
 6. **O que sente da defesa** (múltipla escolha; pulada quando ninguém faz a defesa).
-7. **Caso · Troca de advogado**: a defesa pode ser trocada em qualquer fase. Traz o artigo do Felipe no Migalhas sobre substituição da defesa.
+7. **Caso · Troca de advogado**: a defesa pode ser trocada em qualquer fase. Traz o print do artigo do Felipe no Migalhas sobre substituição da defesa, com o título visível de cara.
 8. **Acusação**: homicídio, drogas, patrimônio, natureza sexual, crime econômico ou outra.
-9. **Caso · Felipe**: foto, formação e manifesto. Se a acusação for homicídio, destaca o Tribunal do Júri.
-10. **O que mais pesa** → **Caso · Imprensa** (ConJur e VEJA, com links) → **Onde corre o processo** → **Quando quer falar**.
-11. **Contato** (nome + WhatsApp) → análise → **resultado** com os prazos da lei para a fase do caso → **WhatsApp do Felipe** com a mensagem pronta.
+9. **Caso · Felipe**: foto grande no júri (poltrona sob o foco), formação e manifesto. Se a acusação for homicídio, destaca o Tribunal do Júri.
+10. **O que mais pesa** → **Caso · Imprensa** (prints do ConJur e da VEJA com o título no topo, com links) → **Onde corre o processo** → **Quando quer falar**.
+11. **Contato** (nome + WhatsApp) → análise → **resultado** com os prazos da lei para a fase do caso → **WhatsApp do Felipe**, com foto grande dele e a mensagem pronta.
+
+## Imagens (`img/`)
+- Fotos do Felipe recortadas das fotos do site (`site-felipe-haas/assets/img`): `felipe-frente`, `felipe-juri` e `felipe-punho`. As bordas se apagam no fundo por máscara CSS.
+- Prints das matérias (`print-migalhas`, `print-conjur`, `print-veja`): capturados da página real no celular e recortados em logo do veículo + título. Se o veículo mudar o título, refazer o print.
+- No computador, as telas com foto viram duas colunas (Felipe à esquerda), e a tela de imprensa mostra os dois prints lado a lado.
 
 ## Regras seguidas
 - Cada tela cabe sem rolar no celular (até 320×568), no celular deitado e no desktop. Fonte mínima de 18 px.

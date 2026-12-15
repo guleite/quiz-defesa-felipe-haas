@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="preload" as="image" href="img/felipe-rosto.webp">
+<link rel="preload" as="image" href="img/felipe-frente.webp">
 <style>
 :root{
   --bg:#0c0f16;
@@ -163,19 +163,28 @@ body.tela-case .stage::before{content:"";position:absolute;left:50%;top:-30%;wid
 .card-opt[aria-pressed="true"]{border-color:var(--ac);background:rgba(243,242,238,.1)}
 .fatos{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-family:var(--ft);font-size:18px;font-weight:300;color:var(--tx-2)}
 .fatos span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);margin-right:8px;vertical-align:3px}
-.selo{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 14px;border-top:1px solid var(--line);text-align:left}
-.selo img{flex:none;width:calc(var(--im)*58px);height:calc(var(--im)*58px);border-radius:50%;object-fit:cover;border:1px solid var(--line-2)}
-.selo b{display:block;font-family:var(--ft);font-weight:500;font-size:18px;line-height:1.2}
-.selo span{display:block;font-size:18px;color:var(--tx-3);line-height:1.25}
 
 /* ---------- Telas de autoridade ---------- */
-/* Foto com o nome por cima, fundindo na sombra */
-.banner{position:relative;width:100%;height:calc(var(--im)*clamp(190px,30vh,260px));border-radius:18px;overflow:hidden;background:#0a0d13}
-.banner img{width:100%;height:100%;object-fit:cover}
-.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,15,22,0) 38%,rgba(12,15,22,.92) 100%)}
-.banner .leg{position:absolute;z-index:2;left:0;right:0;bottom:12px;display:grid;gap:2px;padding:0 14px}
-.banner .leg b{font-family:var(--ft);font-weight:500;font-size:calc(var(--hs)*24px);line-height:1.1}
-.banner .leg span{font-size:18px;color:var(--tx-2);line-height:1.25}
+/* Foto grande do Felipe, com o nome por cima, fundindo na sombra */
+.foto{position:relative;display:flex;justify-content:center;width:100%;height:calc(var(--im)*var(--fh));margin:0}
+.foto img{height:100%;width:auto;max-width:100%;object-fit:cover;object-position:50% 10%;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--fy,10%),#000 60%,transparent 100%),linear-gradient(90deg,transparent 0,#000 var(--fx,20%),#000 calc(100% - var(--fx,20%)),transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,#000 var(--fy,10%),#000 60%,transparent 100%),linear-gradient(90deg,transparent 0,#000 var(--fx,20%),#000 calc(100% - var(--fx,20%)),transparent 100%);
+  mask-composite:intersect}
+.foto .leg{position:absolute;left:0;right:0;bottom:2px;display:grid;padding:0 12px;text-shadow:0 2px 16px rgba(0,0,0,.9)}
+.foto .leg b{font-family:var(--ft);font-weight:500;font-size:calc(var(--hs)*25px);line-height:1.15;letter-spacing:-.01em}
+.foto .leg span{font-size:18px;color:var(--tx-2);line-height:1.3}
+.foto-intro{--fh:clamp(150px,31vh,340px);height:calc(var(--fs,1)*var(--fh))}
+body.fit4 .foto-intro{--fs:.82}
+.foto-felipe{--fh:clamp(250px,44vh,460px);--fx:30%;--fy:24%}
+.foto-whats{--fh:clamp(230px,42vh,440px)}
+.col{display:contents}
+.col>*{width:100%;min-width:0}
+/* Print de matéria: o título aparece de cara */
+.doc.doc-print{padding:0;gap:0;overflow:hidden;background:#fff;border-color:var(--line-2)}
+.doc-print .print{width:100%;height:auto}
+.doc.doc-print .q{padding:9px 12px;background:#131824;color:var(--tx-2)}
 /* Frases das famílias */
 .vozes{display:grid;gap:calc(var(--g)*.7);width:100%}
 .voz{position:relative;padding:calc(var(--g)*.9) 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:21px;font-style:italic;line-height:1.32;color:var(--tx)}
@@ -249,10 +258,6 @@ body.tela-case .stage::before{content:"";position:absolute;left:50%;top:-30%;wid
 .aviso{padding:calc(var(--g)*.7) 14px;border-left:2px solid var(--ac);background:rgba(243,242,238,.05);border-radius:0 12px 12px 0;font-size:19px;line-height:1.35;color:var(--tx-2);text-align:center}
 
 /* Última tela */
-.rosto{width:calc(var(--im)*104px);height:calc(var(--im)*104px);margin:0 auto;border-radius:50%;object-fit:cover;border:1px solid var(--line-2);box-shadow:0 0 0 6px rgba(243,242,238,.05)}
-.quem{display:grid;gap:2px}
-.quem b{font-family:var(--ft);font-size:20px;font-weight:500}
-.quem span{font-size:18px;color:var(--tx-3)}
 .zap{background:var(--zap);color:#03200c;box-shadow:0 14px 34px -16px rgba(37,211,102,.6)}
 .zap:hover{background:#2fe072}
 .msgbox{width:100%;text-align:center}
@@ -278,16 +283,25 @@ body.tela-case .stage::before{content:"";position:absolute;left:50%;top:-30%;wid
   .passos li{font-size:18px}
   .form{grid-template-columns:repeat(2,minmax(0,1fr))}
   .form>.btn{grid-column:1/-1}
-  .tela-felipe{grid-template-columns:minmax(0,30%) minmax(0,1fr);column-gap:18px;align-items:center}
-  .tela-felipe>*{grid-column:2}
-  .tela-felipe>.banner{grid-column:1;grid-row:1 / span 5;height:auto;min-height:210px;align-self:stretch}
-  .tela-felipe>.banner img{position:absolute;inset:0}
-  .banner img{object-position:50% 22%}
-  .tela-whats{grid-template-columns:auto minmax(0,1fr);column-gap:20px;text-align:left;justify-items:start}
-  .tela-whats>*{grid-column:2}
-  .tela-whats>.rosto{grid-column:1;grid-row:1 / span 3;align-self:center}
-  .tela-whats>.small,.tela-whats>.btn{grid-column:1/-1}
-  .tela-whats>.small{text-align:center}
+  .com-foto{grid-template-columns:minmax(0,32%) minmax(0,1fr);column-gap:20px;align-items:center}
+  .com-foto>.foto{height:auto;min-height:230px;align-self:stretch}
+  .com-foto>.foto img{position:absolute;inset:0;width:100%;height:100%}
+  .com-foto>.col{display:grid;gap:var(--g);justify-items:center}
+  .doc.doc-print{max-width:340px;justify-self:center}
+  .docs{grid-template-columns:repeat(2,minmax(0,310px));justify-content:center}
+}
+/* Computador e tablet deitado: nas telas com foto, o Felipe grande à esquerda e o conteúdo na coluna de sempre */
+@media (min-width:980px) and (min-height:521px) and (orientation:landscape){
+  .wrap:has(>.tela.com-foto){max-width:1000px}
+  .com-foto{grid-template-columns:minmax(0,1fr) minmax(0,var(--col));column-gap:56px;align-items:center}
+  .com-foto>.foto{height:auto;min-height:min(74vh,640px);align-self:stretch}
+  .com-foto>.foto img{position:absolute;inset:0;width:100%;height:100%;object-position:50% 12%}
+  .com-foto>.foto .leg{bottom:5%}
+  .com-foto>.col{display:grid;gap:var(--g);justify-items:center}
+  .wrap:has(>.tela-imprensa){max-width:1000px}
+  .tela-imprensa>*{max-width:var(--col)}
+  .tela-imprensa>.docs{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .tela-imprensa .doc-print{grid-template-rows:1fr auto}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -562,13 +576,15 @@ function ligarPergunta(id){
 /* Abertura + pergunta 1 (quem está preso) */
 TELAS.intro=function(){
   var cards=P.quem.opts.map(function(o,i){ return '<button type="button" class="card-opt" data-i="'+i+'" aria-pressed="'+(S.a.quem===i)+'">'+esc(o.l)+'</button>'; }).join('');
-  return '<div class="tela">'+
+  return '<div class="tela com-foto">'+
+    '<figure class="foto foto-intro"><img src="img/felipe-frente.webp" alt="Felipe Raúl Haas, advogado criminalista" width="640" height="690" fetchpriority="high"><figcaption class="leg"><b>Felipe Raúl Haas</b><span>Advogado criminalista · OAB/RS 107.991</span></figcaption></figure>'+
+    '<div class="col">'+
     '<p class="tag x">Diagnóstico da defesa</p>'+
     '<h1 class="h1">Alguém da sua família está preso <em>e a defesa não anda?</em></h1>'+
-    '<p class="lead x2">Responda poucas perguntas e entenda em que fase o caso está e o que ainda pode ser analisado.</p>'+
+    '<p class="lead x">Responda poucas perguntas e entenda em que fase o caso está e o que ainda pode ser analisado.</p>'+
     '<div class="fatos x"><span>2 minutos</span><span>Com sigilo</span><span>Resultado na hora</span></div>'+
     '<div role="group" aria-labelledby="q1t" style="display:grid;gap:calc(var(--g)*.7)"><h2 id="q1t" class="h-q" style="font-size:calc(var(--hs)*22px)">'+esc(P.quem.t)+'</h2><div class="cards">'+cards+'</div></div>'+
-    '<div class="selo"><img src="img/felipe-rosto.webp" alt="Felipe Raúl Haas" width="58" height="58"><div><b>Felipe Raúl Haas</b><span>Advogado criminalista</span><span>OAB/RS 107.991</span></div></div>'+
+    '</div>'+
   '</div>';
 };
 LIGAR.intro=function(){
@@ -614,9 +630,9 @@ TELAS.troca=function(){
       '<li><i>'+IC.check+'</i><span>A <b>família</b> faz o primeiro contato.</span></li>'+
       '<li class="x2"><i>'+IC.check+'</i><span>O processo é <b>revisado do início</b>.</span></li>'+
     '</ul>'+
-    (nenhum?'':'<a class="doc x" href="https://www.migalhas.com.br/depeso/454327/substituicao-da-defesa-e-reabertura-do-art-422-no-juri" target="_blank" rel="noopener">'+
-      '<span class="q"><b>Migalhas</b> · artigo do Felipe · 24/04/2026'+IC.ext+'</span>'+
-      '<span class="t">Substituição da defesa e reabertura do art. 422 no júri</span>'+
+    (nenhum?'':'<a class="doc doc-print" href="https://www.migalhas.com.br/depeso/454327/substituicao-da-defesa-e-reabertura-do-art-422-no-juri" target="_blank" rel="noopener">'+
+      '<img class="print" src="img/print-migalhas.webp" alt="Print do Migalhas: Substituição da defesa e reabertura do art. 422 no júri, por Felipe Raúl Haas" width="760" height="237">'+
+      '<span class="q">Artigo do Felipe · 24/04/2026'+IC.ext+'</span>'+
     '</a>')+
     botao('Continuar')+
   '</div>';
@@ -629,33 +645,32 @@ TELAS.felipe=function(){
   var ponte = juri
     ? 'Crime contra a vida vai a Júri. <b>E o Júri é o centro do trabalho do Felipe.</b>'
     : 'Do flagrante ao recurso, <b>com foco no Tribunal do Júri.</b>';
-  return '<div class="tela tela-felipe">'+
-    '<p class="tag x">Quem vai ler o caso</p>'+
-    '<figure class="banner"><img src="img/felipe-poltrona.webp" alt="Felipe Raúl Haas sentado em poltrona de couro, em ambiente escuro" style="object-position:50% 34%"><figcaption class="leg"><b>Felipe Raúl Haas</b><span>Tribunal do Júri e defesa criminal</span></figcaption></figure>'+
+  return '<div class="tela com-foto">'+
+    '<figure class="foto foto-felipe"><img src="img/felipe-juri.webp" alt="Felipe Raúl Haas sentado em poltrona de couro, sob um foco de luz" width="640" height="702"><figcaption class="leg"><b>Felipe Raúl Haas</b><span>Tribunal do Júri e defesa criminal</span></figcaption></figure>'+
+    '<div class="col">'+
     '<p class="lead">'+ponte+'</p>'+
     '<div class="nums x2"><div><b>2016</b><span>formado em Direito</span></div><div><b>2</b><span>pós na área penal</span></div><div><b>17</b><span>artigos no Migalhas em 2026</span></div></div>'+
     '<p class="cita x">No plenário do Júri, não existe improviso. Existe preparação, presença e a convicção de quem sabe que está no lugar certo.<small>Manifesto HAAS</small></p>'+
     botao('Continuar')+
+    '</div>'+
   '</div>';
 };
 LIGAR.felipe=seguir;
 
 /* Imprensa: veículos e duas matérias reais, com aviso de que caso anterior não garante resultado */
 TELAS.imprensa=function(){
-  return '<div class="tela">'+
+  return '<div class="tela tela-imprensa">'+
     '<p class="tag x">Felipe na imprensa</p>'+
     '<h1 class="h-case">Casos graves, <em>acompanhados de perto pela imprensa.</em></h1>'+
-    '<div class="veiculos"><span>G1</span><span>O Globo</span><span>Veja</span><span>GZH</span><span>ConJur</span><span class="x2">NSC Total</span><span class="x2">Migalhas</span></div>'+
+    '<div class="veiculos x"><span>G1</span><span>O Globo</span><span>Veja</span><span>GZH</span><span>ConJur</span><span class="x2">NSC Total</span><span class="x2">Migalhas</span></div>'+
     '<div class="docs">'+
-      '<a class="doc" href="https://conjur.com.br/2026-abr-19/prejuizo-a-isonomia-e-a-ampla-defesa-leva-a-cancelamento-de-juri/" target="_blank" rel="noopener">'+
-        '<span class="q"><b>ConJur</b> · 19/04/2026'+IC.ext+'</span>'+
-        '<span class="t">Prejuízo à isonomia e à ampla defesa leva a cancelamento de júri</span>'+
-        '<span class="p">O Felipe atuou na defesa.</span>'+
+      '<a class="doc doc-print" href="https://conjur.com.br/2026-abr-19/prejuizo-a-isonomia-e-a-ampla-defesa-leva-a-cancelamento-de-juri/" target="_blank" rel="noopener">'+
+        '<img class="print" src="img/print-conjur.webp" alt="Print do ConJur: Prejuízo à isonomia e à ampla defesa leva a cancelamento de júri, 19 de abril de 2026" width="760" height="339">'+
+        '<span class="q">Felipe atuou <span class="nw">na defesa'+IC.ext+'</span></span>'+
       '</a>'+
-      '<a class="doc x" href="https://veja.abril.com.br/brasil/operacao-mira-agencia-de-turismo-que-vendeu-pacotes-com-ingressos-falsos-para-a-copa/" target="_blank" rel="noopener">'+
-        '<span class="q"><b>Veja</b> · 18/05/2026'+IC.ext+'</span>'+
-        '<span class="t">Operação mira agência de turismo que vendeu pacotes com ingressos falsos para a Copa</span>'+
-        '<span class="p">O Felipe assina a nota da defesa.</span>'+
+      '<a class="doc doc-print x2" href="https://veja.abril.com.br/brasil/operacao-mira-agencia-de-turismo-que-vendeu-pacotes-com-ingressos-falsos-para-a-copa/" target="_blank" rel="noopener">'+
+        '<img class="print" src="img/print-veja.webp" alt="Print da VEJA: Operação mira agência de turismo que vendeu pacotes com ingressos falsos para a Copa" width="760" height="304">'+
+        '<span class="q">Felipe assina a nota <span class="nw">da defesa'+IC.ext+'</span></span>'+
       '</a>'+
     '</div>'+
     '<p class="small">Cada caso é único. Casos anteriores não garantem o resultado de outro.</p>'+
@@ -777,15 +792,16 @@ function mensagem(){
 }
 TELAS.whats=function(){
   var nenhum=(opt('advogado')||{}).k==='ninguem';
-  return '<div class="tela tela-whats">'+
-    '<img class="rosto" src="img/felipe-rosto.webp" alt="Felipe Raúl Haas" width="104" height="104">'+
-    '<div class="quem x2"><b>Felipe Raúl Haas</b><span>Advogado criminalista · OAB/RS 107.991</span></div>'+
+  return '<div class="tela com-foto">'+
+    '<figure class="foto foto-whats"><img src="img/felipe-punho.webp" alt="Felipe Raúl Haas, advogado criminalista" width="640" height="728"><figcaption class="leg"><b>Felipe Raúl Haas</b><span>Advogado criminalista · OAB/RS 107.991</span></figcaption></figure>'+
+    '<div class="col">'+
     '<h1 class="h-case">'+(nenhum?'Fale com o Felipe sobre a defesa '+esc(deRef())+'.':'Peça uma revisão da defesa '+esc(deRef())+'.')+'</h1>'+
     '<p class="lead">A mensagem já vai pronta, com o resumo do caso. <b>O Felipe explica, com franqueza, o que ainda pode ser feito.</b></p>'+
     '<a class="btn zap" id="btnZap" href="'+esc('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(mensagem()))+'" target="_blank" rel="noopener">'+IC.zap+'Falar com o Felipe</a>'+
     '<details class="msgbox x"><summary>Ver a mensagem pronta</summary><div class="msg">'+esc(mensagem())+'</div></details>'+
     '<p class="rodape x">Porto Alegre · Santa Cruz do Sul · atuação em todo o país</p>'+
     '<p class="small">Conteúdo informativo, sem promessa de resultado (Provimento 205/2021 da OAB).</p>'+
+    '</div>'+
   '</div>';
 };
 LIGAR.whats=function(){
