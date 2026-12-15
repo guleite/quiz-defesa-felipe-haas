@@ -1,33 +1,65 @@
-# Quiz "Diagnóstico da Defesa" · Felipe Raúl Haas
+# Quiz "Sua CNH corre risco?" · Felipe Raúl Haas
 
-Funil em quiz para famílias que têm alguém preso e sentem que a defesa atual não anda.
+Funil em quiz para a campanha de trânsito e Lei Seca. A campanha de trânsito traz lead barato, mas fraco. O quiz separa quem tem um caso de verdade e entrega ao Felipe um contato "quente", com o caso já resumido.
 No ar: https://guleite.github.io/quiz-defesa-felipe-haas/ (repositório `guleite/quiz-defesa-felipe-haas`, GitHub Pages pela branch main).
+A versão anterior (famílias de quem está preso) fica no histórico do git, no commit `996ba6a`.
 
-Página única (`index.html`), sem dependências, no mesmo formato dos quizzes da Melyssa, do Mario Condes e da Conquer.
+Página única (`index.html`), sem dependências, no mesmo formato dos outros quizzes.
+
+## Mensagem
+Tem saída, mas depende do tipo de caso e do prazo. Quanto antes agir, melhor, e o Felipe é o advogado para isso. O resultado nunca promete nada ("você vai recuperar sua CNH" é proibido pela OAB).
 
 ## Fluxo
-1. **Abertura**: foto grande do Felipe e "Quem está preso?" (marido, esposa, filho, filha, pai/mãe/irmão, outra pessoa). A resposta ajusta o gênero e o tratamento no resto do quiz ("seu filho está preso", "a defesa da sua esposa").
-2. **Situação**: flagrante, preventiva, condenado ou solto respondendo a processo.
-3. **Há quanto tempo** (só para prisão preventiva ou condenação).
-4. **Caso · Vozes**: as três frases que o Felipe mais ouve das famílias (briefing da reunião de start).
-5. **Defesa hoje**: advogado particular, Defensoria, ninguém ou não sei.
-6. **O que sente da defesa** (múltipla escolha; pulada quando ninguém faz a defesa).
-7. **Caso · Troca de advogado**: a defesa pode ser trocada em qualquer fase. Traz o print do artigo do Felipe no Migalhas sobre substituição da defesa, com o título visível de cara.
-8. **Acusação**: homicídio, drogas, patrimônio, natureza sexual, crime econômico ou outra.
-9. **Caso · Felipe**: foto grande no júri (poltrona sob o foco), formação e manifesto. Se a acusação for homicídio, destaca o Tribunal do Júri.
-10. **O que mais pesa** → **Caso · Imprensa** (prints do ConJur e da VEJA com o título no topo, com links) → **Onde corre o processo** → **Quando quer falar**.
-11. **Contato** (nome + WhatsApp) → análise → **resultado** com os prazos da lei para a fase do caso → **WhatsApp do Felipe**, com foto grande dele e a mensagem pronta.
+1. **Abertura**: foto grande do Felipe, "Sua CNH corre risco? Descubra em 1 minuto o que fazer no seu caso." e "O que aconteceu?": bafômetro positivo, recusa ao bafômetro, pontos, multa, acidente ou seguro negado.
+2. **Detalhe** (só quando cabe):
+   - Bafômetro positivo: quanto marcou (abaixo de 0,30 mg/L, 0,30 ou mais, não sei).
+   - Acidente: só danos, alguém ferido, alguém morreu, ou eu fui a vítima.
+   - Seguro: o motivo da negativa.
+3. **Caso · O que está em jogo**: valores do CTB para aquele tipo de caso (multa, suspensão, crime a partir de 0,3 mg/L, limites de pontos, as três frentes do acidente).
+4. **Fase**: só fui parado, recebi notificação, processo de suspensão, processo de cassação, recurso negado na JARI, chamado na delegacia, processo na Justiça, negativa do seguro. As opções mudam conforme o tipo de caso.
+5. **Prazo**: quando a carta chegou (menos de 7 dias, 1 a 3 semanas, mais de 3 semanas, não lembro). Se a pessoa só foi parada, a pergunta passa a ser quando foi a abordagem. É esta resposta que separa os casos urgentes.
+6. **Caso · O relógio**: o prazo começa a correr na notificação. Um aviso em âmbar é montado a partir da data informada, e a tela mostra as etapas (defesa prévia, JARI, CETRAN).
+7. **Trabalho**: depende da CNH para trabalhar? (motorista profissional, usa o carro no trabalho, ajuda, não depende). Mede o tamanho da dor.
+8. **Caso · Felipe**: foto, credenciais, uma frase para cada tipo de caso e uma avaliação real do Google.
+9. **Contato** (nome, WhatsApp e cidade opcional) → análise → **resultado**: "{Nome}, seu caso tem caminhos de defesa, e o prazo importa", com o selo do prazo, o que o Felipe vai examinar e um aviso de urgência.
+10. **WhatsApp**: a mensagem já vai pronta. Exemplo:
+    ```
+    Olá, Dr. Felipe. Sou Carlos Souza, de Porto Alegre. Fiz o quiz "Sua CNH corre risco?" no site.
+    • O que aconteceu: Bafômetro positivo (0,30 mg/L ou mais)
+    • Fase: Recebi uma notificação do Detran
+    • Quando a carta chegou: há mais de 3 semanas
+    • Depende da CNH para trabalhar: Sim, sou motorista profissional
+    Posso mandar a foto da notificação?
+    ```
+
+Trocar uma resposta anterior pelo botão de voltar limpa as respostas que dependiam dela. Por exemplo, mudar "O que aconteceu" refaz o detalhe, a fase e o prazo.
+
+## Fontes dos dados
+Os valores e prazos vêm da landing de trânsito do Felipe (`felipe-haas-transito`), que já foi conferida no CTB:
+- R$ 2.934,70 e 12 meses de suspensão (arts. 165 e 165-A).
+- Crime a partir de 0,3 mg/L (art. 306).
+- 20, 30 e 40 pontos (art. 261).
+- Notificação de autuação em até 30 dias.
+- JARI em 30 dias ou mais, e CETRAN em 30 dias.
+- Suspensão só depois de julgadas todas as defesas.
+- Cassação: recomeço só depois de 2 anos.
+
+Na tela, tudo aparece em linguagem geral. O resultado avisa que só a leitura do caso mostra o que cabe nele.
 
 ## Imagens (`img/`)
-- Fotos do Felipe recortadas das fotos do site (`site-felipe-haas/assets/img`): `felipe-frente`, `felipe-juri` e `felipe-punho`. As bordas se apagam no fundo por máscara CSS.
-- Prints das matérias (`print-migalhas`, `print-conjur`, `print-veja`): capturados da página real no celular e recortados em logo do veículo + título. Se o veículo mudar o título, refazer o print.
-- No computador, as telas com foto viram duas colunas (Felipe à esquerda), e a tela de imprensa mostra os dois prints lado a lado.
+- Copiadas da landing de trânsito (`felipe-haas-transito/assets/img`, sem alterar a origem):
+  - `felipe-hero` (abertura)
+  - `felipe-poltrona` (tela do Felipe)
+  - `felipe-cta` (WhatsApp)
+  - `prazo-relogio` (tela do prazo)
+- Fotos em moldura limpa, com um degradê por cima para o texto. **Sem `mask-image`**: o cliente reprovou bordas apagadas com máscara.
+- No celular a foto ocupa a largura toda. No computador e no celular deitado, as telas com foto viram duas colunas.
+- `og.jpg` (1200×630): imagem de compartilhamento com a foto e o título.
 
 ## Regras seguidas
 - Cada tela cabe sem rolar no celular (até 320×568), no celular deitado e no desktop. Fonte mínima de 18 px.
-- Só material real: frases do briefing, manifesto da marca, dados do site e matérias conferidas.
-- OAB (Provimento 205/2021): sem promessa de resultado, sem número de casos ganhos. Os prazos citados são os do CPP, em linguagem geral, e o resultado avisa que só a leitura do processo mostra o que cabe no caso.
-- Sem termos explícitos: a pergunta da acusação usa "Acusação de natureza sexual".
+- Só material real: dados da landing de trânsito, credenciais do Felipe e avaliação do Google. Não achamos matérias de imprensa do Felipe sobre trânsito, então o quiz não usa prints.
+- OAB (Provimento 205/2021): sem promessa de resultado, sem número de casos ganhos.
 - `noindex`: a página é para tráfego pago, não para busca orgânica.
 
 ## Configurar antes de publicar (`CONFIG` no `index.html`)
@@ -45,16 +77,22 @@ Código pronto em `../integracao-sheets/apps-script-quiz-defesa.gs` (ainda **nã
 3. Implantar → Nova implantação → App da Web, executar como "Eu", acesso "Qualquer pessoa".
 4. Colar o endereço `/exec` em `CONFIG.webhookUrl`.
 
-Uma linha por lead, atualizada por etapa (`1 · Deixou o contato`, `2 · Abriu o WhatsApp`), com prioridade:
-- **A · Urgente**: alguém preso e a família quer falar agora ou hoje.
-- **B · Quente**: quer falar nesta semana, ou está solto e quer falar logo.
-- **C · Pesquisa**: só quer entender melhor.
+Uma linha por lead, atualizada por etapa (`1 · Deixou o contato`, `2 · Abriu o WhatsApp`). Colunas: o que aconteceu, detalhe, fase, quando, CNH para trabalhar, prazo e prioridade:
+- **A · Urgente**: o lead entra aqui em qualquer um destes casos:
+  - Carta há mais de 3 semanas (ou JARI negada há 1 a 3 semanas, porque o CETRAN tem 30 dias).
+  - Risco criminal com carta em mãos (0,3 mg/L ou mais, acidente com vítima, chamado na delegacia).
+  - Processo de cassação.
+  - Depende da CNH e já tem carta.
+- **B · Quente**: já tem carta ou processo, depende da CNH ou tem risco criminal.
+- **C · Pesquisa**: só foi parado e não depende da CNH.
+
+A coluna "Prazo" diz o que a data indica: pode estar no fim, está correndo, conferir na carta, ou dá para preparar.
 
 ## Testar
 - `?teste=1`: não grava na planilha nem dispara eventos (o lead aparece no console).
 - `?teste=planilha`: grava na planilha sem disparar GTM/Pixel. Apague a linha depois.
 - `#exemplo`: abre o resultado com respostas fictícias.
-- `#tela=imprensa` (ou `vozes`, `troca`, `felipe`, `contato`, `resultado`, `whats`...): abre direto aquela tela.
+- `#tela=risco` (ou `relogio`, `felipe`, `contato`, `resultado`, `whats`...): abre direto aquela tela.
 - Teclado: as letras A–F escolhem a opção.
 
 Servidor local: `python -m http.server 8791 --directory quiz-defesa` (já está em `.claude/launch.json` como "quiz-defesa").
