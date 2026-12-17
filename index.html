@@ -30,7 +30,7 @@
     Nunca usar mask-image nas fotos: o cliente reprovou bordas "apagadas" na landing page.
 
   FUNIL: uma tela de caso a cada duas perguntas -> nome + WhatsApp -> análise -> resultado -> WhatsApp do Felipe.
-    Telas de caso: risco (o que está em jogo), relogio (o prazo), imprensa (prints de VEJA, O Globo, ConJur e Migalhas),
+    Telas de caso: risco (o que está em jogo), relogio (o prazo), imprensa (título e menção ao Felipe numa matéria do g1),
     felipe (credenciais e avaliação), metodo (como ele conduz o caso) e video (só com CONFIG.video preenchido).
     A pergunta 2 muda com o tipo de caso (DET_DE). Para vítima de acidente e seguro negado, as perguntas 5 e 6
     viram danos (ou prejuízo) e documentos em mãos, então todo caminho tem 10 perguntas.
@@ -45,8 +45,8 @@
       JARI em prazo não inferior a 30 dias, CETRAN em 30 dias, cassação com 2 anos para recomeçar (art. 263).
     - Formação, OAB, escritórios, estados de atuação e seguidores: site e landing do Felipe.
     - Avaliação: publicada por cliente no Google. Frase da tela "metodo": legenda de um reel do Felipe (@felipefehaas).
-    - Prints de imprensa: páginas reais (as mesmas do site e da landing), recortadas no trecho que cita o Felipe,
-      com o nome marcado em amarelo (VEJA e O Globo: nota e menção da defesa; ConJur e Migalhas: assinatura).
+    - Prints de imprensa: uma matéria do g1 em dois prints da página real: o título em cima e, embaixo, o trecho
+      da mesma matéria que cita o Felipe (nome marcado em amarelo) e a decisão obtida pela defesa.
   OAB (Provimento 205/2021): nada de promessa de resultado ("você vai recuperar a CNH" é proibido).
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -224,16 +224,12 @@ body.fit3 .foto-maos,body.fit4 .foto-maos{--op:50% 14%}
 .docs{display:grid;gap:calc(var(--g)*.7);width:100%}
 .doc-print{display:block;overflow:hidden;border-radius:12px;border:1px solid var(--line-2);background:#fff;text-decoration:none;transition:transform .2s,border-color .2s}
 .doc-print:hover{transform:translateY(-2px);border-color:var(--ac)}
-.doc-print img{width:100%;height:auto;max-height:calc(var(--im)*210px);object-fit:cover;object-position:50% var(--pos,0%)}
-/* quando o print é cortado, a borda esmaece em branco (em cima só se o corte começa no meio) */
-.doc-img{display:block;position:relative}
-.doc-img::after,.doc-print.meio .doc-img::before{content:"";position:absolute;z-index:1;left:0;right:0;height:12px;pointer-events:none}
-.doc-img::after{bottom:0;background:linear-gradient(rgba(255,255,255,0),#fff)}
-.doc-print.meio .doc-img::before{top:0;background:linear-gradient(#fff,rgba(255,255,255,0))}
+/* o print aparece inteiro; se faltar espaço, diminui por igual (o texto nunca é cortado) */
+.doc-print img{width:100%;height:auto;max-height:calc(112px + var(--im)*90px);object-fit:contain;background:#fff}
+.tela-imprensa .lead{text-wrap:balance}
 .barra{display:flex;align-items:center;gap:5px;padding:5px 12px;background:#e9ebef;border-bottom:1px solid #d5d8de;color:#4a5160;font:400 18px/1.2 var(--ft);text-align:left}
 .barra i{flex:none;width:8px;height:8px;border-radius:50%;background:#c3c7cf}
 .barra i:last-of-type{margin-right:6px}
-.doc-print.largo{display:none}
 /* Avaliação de cliente */
 .cita{font-size:21px;font-style:italic;line-height:1.35;color:var(--tx)}
 .cita small{display:block;margin-top:4px;font-family:var(--ft);font-style:normal;font-size:18px;font-weight:300;color:var(--tx-3)}
@@ -338,9 +334,10 @@ body.fit3 .foto-maos,body.fit4 .foto-maos{--op:50% 14%}
   .wrap:has(>.tela.com-foto){max-width:1160px}
   .wrap:has(>.tela-imprensa){max-width:1100px}
   .tela-imprensa>*{max-width:var(--col)}
-  .tela-imprensa>.docs{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
-  .doc-print.largo{display:block}
-  .doc-print img{max-height:none;aspect-ratio:800/515;object-fit:contain;object-position:50% 0;background:#fff}
+  /* computador: título e menção lado a lado (no celular, um sobre o outro) */
+  .tela-imprensa>.docs{max-width:1040px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .doc-print{display:flex;flex-direction:column}
+  .doc-print img{max-height:calc(var(--im)*280px);margin-block:auto}
   .com-foto{grid-template-columns:minmax(0,1fr) minmax(0,var(--col));column-gap:64px;align-items:center}
   .com-foto>.foto{height:auto;min-height:min(78vh,720px);align-self:stretch}
   .com-foto>.foto-video{min-height:0;height:min(78vh,720px);align-self:center}
@@ -430,9 +427,6 @@ body.fit3 .foto-maos,body.fit4 .foto-maos{--op:50% 14%}
   .foto-maos{--fh:clamp(140px,22vh,300px)}
   /* foto mais baixa: o enquadramento sobe para o rosto não ficar cortado */
   body.fit1 .foto-felipe,body.fit2 .foto-felipe{--op:50% 8%}
-  /* prints mais altos e pouco dependentes do encolhimento: o trecho com o nome do Felipe fica à vista (pos em PRINTS) */
-  .doc-print img{max-height:calc(100px + var(--im)*100px)}
-  .tela-imprensa .doc-print.x{display:none} /* no celular em pé ficam VEJA e O Globo, maiores */
 }
 /* Nos dois últimos níveis o espaço também fica maior, menos em celular baixo (até 700 px):
    ali não sobra espaço, e o aperto de antes evita esconder o aviso de prazo do resultado. */
@@ -947,22 +941,20 @@ TELAS.felipe=function(){
 };
 LIGAR.felipe=seguir;
 
-/* Caso 3 · Imprensa: prints das páginas reais, no trecho que cita o Felipe (o nome vem marcado em amarelo).
-   pos = que parte do print aparece quando o cartão fica baixo (no celular): o nome precisa ficar à vista. */
+/* Caso 3 · Imprensa: uma matéria só, em dois prints da página real. Em cima o título da notícia;
+   embaixo, na mesma matéria, o trecho que cita o Felipe (nome marcado em amarelo) e o resultado da defesa. */
 var PRINTS = [
-  {site:'veja.abril.com.br', img:'print-veja-felipe.webp', w:800, h:464, pos:'0%', url:'https://veja.abril.com.br/brasil/operacao-mira-agencia-de-turismo-que-vendeu-pacotes-com-ingressos-falsos-para-a-copa/', alt:'Print da VEJA: nota da defesa assinada pelos advogados Felipe Raúl Haas e Fernando Martins Xavier de Almeida, sobre a Operação Cartão Vermelho'},
-  {site:'oglobo.globo.com', img:'print-oglobo-felipe.webp', w:800, h:460, pos:'80%', url:'https://oglobo.globo.com/rio/noticia/2026/05/19/esquema-de-fraudes-na-venda-de-pacotes-de-turismo-em-eventos-esportivos-suspeito-e-citado-em-41-inqueritos-no-rio-diz-policia.ghtml', alt:'Print de O Globo: a matéria cita os advogados Felipe Raúl Haas e Fernando Martins Xavier de Almeida, que fazem a defesa do suspeito'},
-  {site:'conjur.com.br', img:'print-conjur-felipe.webp', w:800, h:470, pos:'100%', url:'https://conjur.com.br/2026-mar-31/a-inconstitucionalidade-da-nova-competencia-penal-na-lei-no-15-358-26/', alt:'Print do ConJur: A inconstitucionalidade da nova competência penal na Lei nº 15.358/26, artigo assinado por Felipe Raúl Haas', cls:'x'},
-  {site:'migalhas.com.br', img:'print-migalhas-felipe.webp', w:800, h:515, pos:'0%', url:'https://www.migalhas.com.br/depeso/454327/substituicao-da-defesa-e-reabertura-do-art-422-no-juri', alt:'Print do Migalhas: Substituição da defesa e reabertura do art. 422 no júri, artigo assinado por Felipe Raúl Haas', cls:'largo'}
+  {site:'g1.globo.com', img:'print-g1-titulo.webp', w:800, h:376, url:'https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/07/03/dono-outsider-deixa-prisao-socio-segue-foragido.ghtml', alt:'Print do g1: Dono da Outsider Tours deixa prisão no RJ após decisão da Justiça de Sergipe; sócio segue foragido'},
+  {site:'g1.globo.com', img:'print-g1-felipe.webp', w:800, h:448, url:'https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/07/03/dono-outsider-deixa-prisao-socio-segue-foragido.ghtml', alt:'Print do g1, na mesma matéria: a defesa, representada pelos advogados Felipe Raúl Haas e Fernando Martins Xavier de Almeida, obteve decisão judicial que determinou a colocação do cliente em liberdade'}
 ];
 TELAS.imprensa=function(){
   return '<div class="tela tela-imprensa">'+
     '<p class="tag x">Felipe na imprensa</p>'+
     '<h1 class="h-case">Um nome que a imprensa <em>procura.</em></h1>'+
-    '<p class="lead x">Casos acompanhados por veículos nacionais e <b>artigos assinados por ele</b> no ConJur e no Migalhas.</p>'+
+    '<p class="lead x">Caso de repercussão nacional em que <b>o Felipe atuou na defesa.</b></p>'+
     '<div class="docs">'+PRINTS.map(function(d){
-      return '<a class="doc-print'+(d.cls?' '+d.cls:'')+(d.pos!=='0%'?' meio':'')+'" href="'+esc(d.url)+'" target="_blank" rel="noopener"><span class="barra" aria-hidden="true"><i></i><i></i><i></i>'+esc(d.site)+'</span>'+
-        '<span class="doc-img"><img src="img/'+d.img+'" alt="'+esc(d.alt)+'" width="'+d.w+'" height="'+d.h+'" style="--pos:'+d.pos+'" loading="lazy"></span></a>';
+      return '<a class="doc-print" href="'+esc(d.url)+'" target="_blank" rel="noopener"><span class="barra" aria-hidden="true"><i></i><i></i><i></i>'+esc(d.site)+'</span>'+
+        '<img src="img/'+d.img+'" alt="'+esc(d.alt)+'" width="'+d.w+'" height="'+d.h+'" loading="lazy"></a>';
     }).join('')+'</div>'+
     botao('Continuar')+
   '</div>';

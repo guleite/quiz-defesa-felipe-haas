@@ -22,7 +22,7 @@ Sempre 10 perguntas, com uma tela de "Saiba mais" a cada duas.
 | · | Saiba mais · O prazo | aviso em âmbar montado com a data e as etapas (defesa prévia, JARI, CETRAN) |
 | 5 | Histórico | já aconteceu antes? (reincidência em 12 meses dobra a multa da Lei Seca). Para vítima de acidente: quais foram os danos. Para seguro: qual foi o prejuízo |
 | 6 | CNH hoje | normal, recolhida, já suspensa, provisória. Para vítima e seguro: o que tem em mãos (boletim, fotos, apólice) |
-| · | Saiba mais · Imprensa | prints reais de VEJA, O Globo, ConJur e Migalhas no trecho que cita o Felipe (nome marcado), com o endereço do site em cima. No celular aparecem 2 ou 3, no computador os 4 |
+| · | Saiba mais · Imprensa | uma matéria do g1 em dois prints reais, um sobre o outro: o título em cima e, embaixo, o trecho da mesma matéria que cita o Felipe (nome marcado) e a decisão obtida pela defesa |
 | 7 | Trabalho | depende da CNH para trabalhar? |
 | 8 | O que mais pesa | ficar sem dirigir, renda, processo criminal, dinheiro (para vítima: receber, tempo, custos, por onde começar) |
 | · | Saiba mais · Felipe | foto na poltrona, números e avaliação do Google; a frase muda com o que mais pesa |
@@ -71,14 +71,14 @@ Na tela, tudo aparece em linguagem geral. O resultado avisa que só a leitura do
 - Copiadas do site e da landing de trânsito (sem alterar a origem):
   - `felipe-hero` (abertura), `felipe-poltrona` (tela do Felipe), `felipe-cta` (WhatsApp), `prazo-relogio` (prazo)
   - `felipe-perfil` (o que está em jogo) e `felipe-maos` (como funciona), do site
-  - `print-veja-felipe`, `print-oglobo-felipe`, `print-conjur-felipe`, `print-migalhas-felipe`: prints das páginas reais no trecho que cita o Felipe, com o nome marcado em amarelo (VEJA e O Globo: nota e menção da defesa; ConJur e Migalhas: título e assinatura). Os links abrem a matéria
+  - `print-g1-titulo`, `print-g1-felipe`: prints da matéria do g1 sobre o dono da Outsider Tours: o título e o trecho da nota da defesa que cita o Felipe (nome marcado em amarelo). Os dois abrem a matéria
 - Fotos em moldura limpa, com um degradê por cima para o texto. **Sem `mask-image`**: o cliente reprovou bordas apagadas com máscara.
 - No celular a foto ocupa a largura toda. No computador e no celular deitado, as telas com foto viram duas colunas.
 - `og.jpg` (1200×630): imagem de compartilhamento com a foto e o título.
 
 ## Regras seguidas
 - Cada tela cabe sem rolar no celular (até 320×568), no celular deitado e no desktop. Fonte mínima de 18 px.
-- Só material real: dados da landing de trânsito, credenciais do Felipe, avaliação do Google, frase de um reel dele e prints de imprensa. Não há matéria dele sobre trânsito: os prints mostram casos criminais de repercussão nacional e artigos assinados por ele, e o título da tela ("Um nome que a imprensa procura") não fala de resultado.
+- Só material real: dados da landing de trânsito, credenciais do Felipe, avaliação do Google, frase de um reel dele e prints de imprensa. Não há matéria dele sobre trânsito: os prints mostram um caso criminal de repercussão nacional (g1), em que a matéria cita o Felipe e a decisão obtida pela defesa. O título da tela ("Um nome que a imprensa procura") não promete resultado.
 - OAB (Provimento 205/2021): sem promessa de resultado, sem número de casos ganhos.
 - `noindex`: a página é para tráfego pago, não para busca orgânica.
 
