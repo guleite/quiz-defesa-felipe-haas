@@ -346,6 +346,56 @@ body.fit3 .foto-maos,body.fit4 .foto-maos{--op:50% 14%}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* ---------- Escala e respiro (dez/2026) ----------
+   Pedido: textos e elementos menores e mais espaço entre eles, na mesma
+   escala das duas landings do Felipe.
+   Celular: o texto continua com no mínimo 18 px; títulos, botões e opções
+   ficam menores e o espaço entre os blocos cresce (o encaixar() continua
+   compactando quando a tela não cabe).
+   Computador: texto de 16 a 19 px, coluna mais larga e mais espaço entre a
+   foto e o conteúdo.
+   Para voltar ao tamanho anterior, basta apagar este bloco. */
+.h1 em{display:block} /* com o título menor, a pergunta fica sozinha na primeira linha */
+@media (max-width:979px),(max-height:520px),(orientation:portrait){
+  body{--g:clamp(12px,2vh,18px);--oh:50px}
+  .h1{font-size:calc(var(--hs)*clamp(25px,6.8vw,30px))}
+  .h-q{font-size:calc(var(--hs)*clamp(21px,5.6vw,25px))}
+  .h-case{font-size:calc(var(--hs)*clamp(22px,6vw,26px))}
+  .fase h2{font-size:calc(var(--hs)*clamp(23px,6.2vw,26px))}
+  .foto .leg b{font-size:calc(var(--hs)*22px)}
+  .risco b{font-size:calc(var(--hs)*23px)}
+  .nums b{font-size:calc(var(--hs)*21px)}
+  .lead,.cita{font-size:19px}
+  .btn{min-height:52px}
+}
+@media (min-width:980px) and (min-height:521px) and (orientation:landscape){
+  :root{--col:500px}
+  body{--g:clamp(14px,2.3vh,24px);--oh:52px}
+  .screen{padding-block:clamp(20px,4vh,48px)}
+  .wrap:has(>.tela.com-foto){max-width:1200px}
+  .wrap:has(>.tela-imprensa){max-width:1180px}
+  .com-foto{column-gap:clamp(72px,7.5vw,104px)}
+  .com-foto>.foto{min-height:min(70vh,640px)}
+  .com-foto>.foto-video{height:min(70vh,640px)}
+  .opts,.cards{gap:calc(var(--g)*.7)}
+
+  .h1{font-size:calc(var(--hs)*clamp(28px,2.5vw,36px))}
+  .h-q{font-size:calc(var(--hs)*clamp(24px,2vw,28px))}
+  .h-case{font-size:calc(var(--hs)*clamp(24px,2.1vw,30px))}
+  .fase h2{font-size:calc(var(--hs)*clamp(24px,2.1vw,28px))}
+  .foto .leg b{font-size:calc(var(--hs)*22px)}
+  .risco b,.nums b{font-size:calc(var(--hs)*22px)}
+  .lead,.cita{font-size:19px}
+  .opt,.card-opt,.aviso,.eco,.analisar li,.fase p,.sub{font-size:17px}
+  .tag,.small,.fonte,.rodape,.h-sec,.fatos,.priv,.err,.checks li,.msgbox summary,.msg,
+  .field label,.field label small,.cita small,.risco span,.nums span,.foto .leg span,
+  .prog-label,.marca span,.selo,.barra{font-size:16px}
+  .opt .key{width:26px;height:26px;font-size:15px}
+  .btn{min-height:52px;padding:10px 24px;font-size:17px}
+  .btn svg{width:20px;height:20px}
+  .inp{min-height:50px;font-size:18px}
+}
 </style>
 </head>
 <body>
