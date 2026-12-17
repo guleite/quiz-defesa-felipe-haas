@@ -22,7 +22,7 @@ Sempre 10 perguntas, com uma tela de "Saiba mais" a cada duas.
 | · | Saiba mais · O prazo | aviso em âmbar montado com a data e as etapas (defesa prévia, JARI, CETRAN) |
 | 5 | Histórico | já aconteceu antes? (reincidência em 12 meses dobra a multa da Lei Seca). Para vítima de acidente: quais foram os danos. Para seguro: qual foi o prejuízo |
 | 6 | CNH hoje | normal, recolhida, já suspensa, provisória. Para vítima e seguro: o que tem em mãos (boletim, fotos, apólice) |
-| · | Saiba mais · Imprensa | prints reais de VEJA, O Globo, ConJur e Migalhas, com o endereço do site em cima. No celular aparecem 2 ou 3, no computador os 4 |
+| · | Saiba mais · Imprensa | prints reais de VEJA, O Globo, ConJur e Migalhas no trecho que cita o Felipe (nome marcado), com o endereço do site em cima. No celular aparecem 2 ou 3, no computador os 4 |
 | 7 | Trabalho | depende da CNH para trabalhar? |
 | 8 | O que mais pesa | ficar sem dirigir, renda, processo criminal, dinheiro (para vítima: receber, tempo, custos, por onde começar) |
 | · | Saiba mais · Felipe | foto na poltrona, números e avaliação do Google; a frase muda com o que mais pesa |
@@ -71,7 +71,7 @@ Na tela, tudo aparece em linguagem geral. O resultado avisa que só a leitura do
 - Copiadas do site e da landing de trânsito (sem alterar a origem):
   - `felipe-hero` (abertura), `felipe-poltrona` (tela do Felipe), `felipe-cta` (WhatsApp), `prazo-relogio` (prazo)
   - `felipe-perfil` (o que está em jogo) e `felipe-maos` (como funciona), do site
-  - `print-veja`, `print-oglobo`, `print-conjur`, `print-migalhas`: prints das páginas reais, recortados no título (os links abrem a matéria)
+  - `print-veja-felipe`, `print-oglobo-felipe`, `print-conjur-felipe`, `print-migalhas-felipe`: prints das páginas reais no trecho que cita o Felipe, com o nome marcado em amarelo (VEJA e O Globo: nota e menção da defesa; ConJur e Migalhas: título e assinatura). Os links abrem a matéria
 - Fotos em moldura limpa, com um degradê por cima para o texto. **Sem `mask-image`**: o cliente reprovou bordas apagadas com máscara.
 - No celular a foto ocupa a largura toda. No computador e no celular deitado, as telas com foto viram duas colunas.
 - `og.jpg` (1200×630): imagem de compartilhamento com a foto e o título.

@@ -45,7 +45,8 @@
       JARI em prazo não inferior a 30 dias, CETRAN em 30 dias, cassação com 2 anos para recomeçar (art. 263).
     - Formação, OAB, escritórios, estados de atuação e seguidores: site e landing do Felipe.
     - Avaliação: publicada por cliente no Google. Frase da tela "metodo": legenda de um reel do Felipe (@felipefehaas).
-    - Prints de imprensa: páginas reais (as mesmas do site e da landing), recortadas no título.
+    - Prints de imprensa: páginas reais (as mesmas do site e da landing), recortadas no trecho que cita o Felipe,
+      com o nome marcado em amarelo (VEJA e O Globo: nota e menção da defesa; ConJur e Migalhas: assinatura).
   OAB (Provimento 205/2021): nada de promessa de resultado ("você vai recuperar a CNH" é proibido).
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -223,7 +224,12 @@ body.fit3 .foto-maos,body.fit4 .foto-maos{--op:50% 14%}
 .docs{display:grid;gap:calc(var(--g)*.7);width:100%}
 .doc-print{display:block;overflow:hidden;border-radius:12px;border:1px solid var(--line-2);background:#fff;text-decoration:none;transition:transform .2s,border-color .2s}
 .doc-print:hover{transform:translateY(-2px);border-color:var(--ac)}
-.doc-print img{width:100%;height:auto;max-height:calc(var(--im)*210px);object-fit:cover;object-position:50% 0}
+.doc-print img{width:100%;height:auto;max-height:calc(var(--im)*210px);object-fit:cover;object-position:50% var(--pos,0%)}
+/* quando o print é cortado, a borda esmaece em branco (em cima só se o corte começa no meio) */
+.doc-img{display:block;position:relative}
+.doc-img::after,.doc-print.meio .doc-img::before{content:"";position:absolute;z-index:1;left:0;right:0;height:12px;pointer-events:none}
+.doc-img::after{bottom:0;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.doc-print.meio .doc-img::before{top:0;background:linear-gradient(#fff,rgba(255,255,255,0))}
 .barra{display:flex;align-items:center;gap:5px;padding:5px 12px;background:#e9ebef;border-bottom:1px solid #d5d8de;color:#4a5160;font:400 18px/1.2 var(--ft);text-align:left}
 .barra i{flex:none;width:8px;height:8px;border-radius:50%;background:#c3c7cf}
 .barra i:last-of-type{margin-right:6px}
@@ -334,7 +340,7 @@ body.fit3 .foto-maos,body.fit4 .foto-maos{--op:50% 14%}
   .tela-imprensa>*{max-width:var(--col)}
   .tela-imprensa>.docs{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
   .doc-print.largo{display:block}
-  .doc-print img{max-height:none}
+  .doc-print img{max-height:none;aspect-ratio:800/515;object-fit:contain;object-position:50% 0;background:#fff}
   .com-foto{grid-template-columns:minmax(0,1fr) minmax(0,var(--col));column-gap:64px;align-items:center}
   .com-foto>.foto{height:auto;min-height:min(78vh,720px);align-self:stretch}
   .com-foto>.foto-video{min-height:0;height:min(78vh,720px);align-self:center}
@@ -398,6 +404,41 @@ body.fit3 .foto-maos,body.fit4 .foto-maos{--op:50% 14%}
   .btn{min-height:52px;padding:10px 24px;font-size:17px}
   .btn svg{width:20px;height:20px}
   .inp{min-height:50px;font-size:18px}
+}
+/* ---------- Mais respiro no celular em pé (17/12) ----------
+   Pedido: elementos mais separados. O espaço entre os blocos cresce e quase não
+   encolhe; quando a tela não cabe, o encaixar() diminui primeiro a foto e os
+   prints (--im) e só depois esconde os itens secundários (.x). */
+@media (max-width:979px) and (orientation:portrait){
+  body{--g:clamp(18px,2.8vh,28px)}
+  body.fit1{--g:clamp(16px,2.3vh,22px);--im:.64}
+  body.fit2{--g:clamp(16px,2.3vh,22px);--im:.64}
+  body.fit3,body.fit4{--g:6px;--im:.54} /* celular baixo, como antes; em tela mais alta o bloco de baixo dá mais espaço */
+  .screen{padding-block:clamp(12px,2.6vh,34px)}
+  .opts,.cards{gap:calc(var(--g)*.62)}
+  .docs{gap:calc(var(--g)*.8)}
+  .analisar{gap:calc(var(--g)*.5)}
+  .risco li{gap:4px;padding:calc(var(--g)*.75) 14px}
+  .nums div{gap:6px;padding:calc(var(--g)*.8) 6px}
+  .aviso{padding:calc(var(--g)*.7) 16px}
+  .cita small{margin-top:8px}
+  .tela>.btn,.col>.btn{margin-top:calc(var(--g)*.3)}
+  /* fotos um pouco mais baixas de saída, para sobrar espaço entre os blocos */
+  .foto-intro{--fh:clamp(150px,29vh,330px)}
+  .foto-felipe{--fh:clamp(200px,34vh,400px)}
+  .foto-whats{--fh:clamp(200px,34vh,400px)}
+  .foto-maos{--fh:clamp(140px,22vh,300px)}
+  /* foto mais baixa: o enquadramento sobe para o rosto não ficar cortado */
+  body.fit1 .foto-felipe,body.fit2 .foto-felipe{--op:50% 8%}
+  /* prints mais altos e pouco dependentes do encolhimento: o trecho com o nome do Felipe fica à vista (pos em PRINTS) */
+  .doc-print img{max-height:calc(100px + var(--im)*100px)}
+  .tela-imprensa .doc-print.x{display:none} /* no celular em pé ficam VEJA e O Globo, maiores */
+}
+/* Nos dois últimos níveis o espaço também fica maior, menos em celular baixo (até 700 px):
+   ali não sobra espaço, e o aperto de antes evita esconder o aviso de prazo do resultado. */
+@media (max-width:979px) and (orientation:portrait) and (min-height:701px){
+  body.fit3,body.fit4{--g:clamp(12px,1.7vh,16px);--im:.54;--hs:.92;--oh:48px}
+  .analisar li{padding:10px 14px}
 }
 </style>
 </head>
@@ -906,12 +947,13 @@ TELAS.felipe=function(){
 };
 LIGAR.felipe=seguir;
 
-/* Caso 3 · Imprensa: prints das páginas reais, com o título visível de cara */
+/* Caso 3 · Imprensa: prints das páginas reais, no trecho que cita o Felipe (o nome vem marcado em amarelo).
+   pos = que parte do print aparece quando o cartão fica baixo (no celular): o nome precisa ficar à vista. */
 var PRINTS = [
-  {site:'veja.abril.com.br', img:'print-veja.webp', w:760, h:304, url:'https://veja.abril.com.br/brasil/operacao-mira-agencia-de-turismo-que-vendeu-pacotes-com-ingressos-falsos-para-a-copa/', alt:'Print da VEJA: Operação mira agência de turismo que vendeu pacotes com ingressos falsos para a Copa'},
-  {site:'oglobo.globo.com', img:'print-oglobo.webp', w:530, h:324, url:'https://oglobo.globo.com/rio/noticia/2026/05/19/esquema-de-fraudes-na-venda-de-pacotes-de-turismo-em-eventos-esportivos-suspeito-e-citado-em-41-inqueritos-no-rio-diz-policia.ghtml', alt:'Print de O Globo: Esquema de fraudes na venda de pacotes de turismo em eventos esportivos'},
-  {site:'conjur.com.br', img:'print-conjur.webp', w:530, h:264, url:'https://conjur.com.br/2026-mar-31/a-inconstitucionalidade-da-nova-competencia-penal-na-lei-no-15-358-26/', alt:'Print do ConJur: A inconstitucionalidade da nova competência penal na Lei nº 15.358/26, artigo de Felipe Raúl Haas', cls:'x'},
-  {site:'migalhas.com.br', img:'print-migalhas.webp', w:760, h:237, url:'https://www.migalhas.com.br/depeso/454327/substituicao-da-defesa-e-reabertura-do-art-422-no-juri', alt:'Print do Migalhas: Substituição da defesa e reabertura do art. 422 no júri, artigo de Felipe Raúl Haas', cls:'largo'}
+  {site:'veja.abril.com.br', img:'print-veja-felipe.webp', w:800, h:464, pos:'0%', url:'https://veja.abril.com.br/brasil/operacao-mira-agencia-de-turismo-que-vendeu-pacotes-com-ingressos-falsos-para-a-copa/', alt:'Print da VEJA: nota da defesa assinada pelos advogados Felipe Raúl Haas e Fernando Martins Xavier de Almeida, sobre a Operação Cartão Vermelho'},
+  {site:'oglobo.globo.com', img:'print-oglobo-felipe.webp', w:800, h:460, pos:'80%', url:'https://oglobo.globo.com/rio/noticia/2026/05/19/esquema-de-fraudes-na-venda-de-pacotes-de-turismo-em-eventos-esportivos-suspeito-e-citado-em-41-inqueritos-no-rio-diz-policia.ghtml', alt:'Print de O Globo: a matéria cita os advogados Felipe Raúl Haas e Fernando Martins Xavier de Almeida, que fazem a defesa do suspeito'},
+  {site:'conjur.com.br', img:'print-conjur-felipe.webp', w:800, h:470, pos:'100%', url:'https://conjur.com.br/2026-mar-31/a-inconstitucionalidade-da-nova-competencia-penal-na-lei-no-15-358-26/', alt:'Print do ConJur: A inconstitucionalidade da nova competência penal na Lei nº 15.358/26, artigo assinado por Felipe Raúl Haas', cls:'x'},
+  {site:'migalhas.com.br', img:'print-migalhas-felipe.webp', w:800, h:515, pos:'0%', url:'https://www.migalhas.com.br/depeso/454327/substituicao-da-defesa-e-reabertura-do-art-422-no-juri', alt:'Print do Migalhas: Substituição da defesa e reabertura do art. 422 no júri, artigo assinado por Felipe Raúl Haas', cls:'largo'}
 ];
 TELAS.imprensa=function(){
   return '<div class="tela tela-imprensa">'+
@@ -919,8 +961,8 @@ TELAS.imprensa=function(){
     '<h1 class="h-case">Um nome que a imprensa <em>procura.</em></h1>'+
     '<p class="lead x">Casos acompanhados por veículos nacionais e <b>artigos assinados por ele</b> no ConJur e no Migalhas.</p>'+
     '<div class="docs">'+PRINTS.map(function(d){
-      return '<a class="doc-print'+(d.cls?' '+d.cls:'')+'" href="'+esc(d.url)+'" target="_blank" rel="noopener"><span class="barra" aria-hidden="true"><i></i><i></i><i></i>'+esc(d.site)+'</span>'+
-        '<img src="img/'+d.img+'" alt="'+esc(d.alt)+'" width="'+d.w+'" height="'+d.h+'" loading="lazy"></a>';
+      return '<a class="doc-print'+(d.cls?' '+d.cls:'')+(d.pos!=='0%'?' meio':'')+'" href="'+esc(d.url)+'" target="_blank" rel="noopener"><span class="barra" aria-hidden="true"><i></i><i></i><i></i>'+esc(d.site)+'</span>'+
+        '<span class="doc-img"><img src="img/'+d.img+'" alt="'+esc(d.alt)+'" width="'+d.w+'" height="'+d.h+'" style="--pos:'+d.pos+'" loading="lazy"></span></a>';
     }).join('')+'</div>'+
     botao('Continuar')+
   '</div>';
