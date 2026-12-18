@@ -9,9 +9,9 @@
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sua CNH corre risco?">
-<meta property="og:description" content="Descubra em 1 minuto o que fazer no seu caso. Felipe Raúl Haas, advogado criminalista, OAB/RS 107.991.">
+<meta property="og:description" content="Descubra em 1 minuto o que fazer no seu caso. Felipe Raúl Haas, advocacia de trânsito, OAB/RS 107.991.">
 <meta property="og:url" content="https://guleite.github.io/quiz-defesa-felipe-haas/">
-<meta property="og:image" content="https://guleite.github.io/quiz-defesa-felipe-haas/og.jpg">
+<meta property="og:image" content="https://guleite.github.io/quiz-defesa-felipe-haas/og-cnh.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!--
   SUA CNH CORRE RISCO? · quiz-funil de Felipe Raúl Haas para a campanha de trânsito e Lei Seca
@@ -30,7 +30,7 @@
     Nunca usar mask-image nas fotos: o cliente reprovou bordas "apagadas" na landing page.
 
   FUNIL: uma tela de caso a cada duas perguntas -> nome + WhatsApp -> análise -> resultado -> WhatsApp do Felipe.
-    Telas de caso: risco (o que está em jogo), relogio (o prazo), imprensa (título e menção ao Felipe numa matéria do g1),
+    Telas de caso: risco (o que está em jogo), relogio (o prazo), imprensa (matéria de trânsito do Portal Arauto: título e foto do Felipe com a legenda),
     felipe (credenciais e avaliação), metodo (como ele conduz o caso) e video (só com CONFIG.video preenchido).
     A pergunta 2 muda com o tipo de caso (DET_DE). Para vítima de acidente e seguro negado, as perguntas 5 e 6
     viram danos (ou prejuízo) e documentos em mãos, então todo caminho tem 10 perguntas.
@@ -45,8 +45,11 @@
       JARI em prazo não inferior a 30 dias, CETRAN em 30 dias, cassação com 2 anos para recomeçar (art. 263).
     - Formação, OAB, escritórios, estados de atuação e seguidores: site e landing do Felipe.
     - Avaliação: publicada por cliente no Google. Frase da tela "metodo": legenda de um reel do Felipe (@felipefehaas).
-    - Prints de imprensa: uma matéria do g1 em dois prints da página real: o título em cima e, embaixo, o trecho
-      da mesma matéria que cita o Felipe (nome marcado em amarelo) e a decisão obtida pela defesa.
+    - Imprensa: só matéria de trânsito com o nome do Felipe. Hoje é uma: Portal Arauto, 08/07/2025, defesa do
+      motorista num acidente com morte. Em cima a manchete; embaixo a foto dele com a legenda (nome marcado).
+      O parágrafo com a versão da defesa sobre a vítima ficou de fora de propósito.
+    - Foco só em advocacia de trânsito (pedido de 18/12/2026): sem imprensa de casos criminais, sem Tribunal do Júri
+      e sem "criminalista" como posicionamento. Crime de trânsito (arts. 302, 303 e 306 do CTB) continua.
   OAB (Provimento 205/2021): nada de promessa de resultado ("você vai recuperar a CNH" é proibido).
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -220,12 +223,12 @@ body.fit3 .foto-maos,body.fit4 .foto-maos{--op:50% 14%}
 .nums div{display:grid;gap:3px;justify-items:center;align-content:center;padding:calc(var(--g)*.75) 6px;background:var(--bg)}
 .nums b{font-family:var(--ft);font-size:calc(var(--hs)*24px);font-weight:500;line-height:1.05;color:var(--tx);letter-spacing:-.02em;white-space:nowrap}
 .nums span{font-size:18px;color:var(--tx-3);line-height:1.2}
-/* Imprensa: print da página real, com o endereço do site em cima */
+/* Imprensa: matéria de trânsito em dois prints da página real, com o endereço do site em cima */
 .docs{display:grid;gap:calc(var(--g)*.7);width:100%}
 .doc-print{display:block;overflow:hidden;border-radius:12px;border:1px solid var(--line-2);background:#fff;text-decoration:none;transition:transform .2s,border-color .2s}
 .doc-print:hover{transform:translateY(-2px);border-color:var(--ac)}
 /* o print aparece inteiro; se faltar espaço, diminui por igual (o texto nunca é cortado) */
-.doc-print img{width:100%;height:auto;max-height:calc(112px + var(--im)*90px);object-fit:contain;background:#fff}
+.doc-print img{width:100%;height:auto;max-height:min(calc(140px + var(--im)*100px),25vh);object-fit:contain;background:#fff}
 .tela-imprensa .lead{text-wrap:balance}
 .barra{display:flex;align-items:center;gap:5px;padding:5px 12px;background:#e9ebef;border-bottom:1px solid #d5d8de;color:#4a5160;font:400 18px/1.2 var(--ft);text-align:left}
 .barra i{flex:none;width:8px;height:8px;border-radius:50%;background:#c3c7cf}
@@ -334,10 +337,10 @@ body.fit3 .foto-maos,body.fit4 .foto-maos{--op:50% 14%}
   .wrap:has(>.tela.com-foto){max-width:1160px}
   .wrap:has(>.tela-imprensa){max-width:1100px}
   .tela-imprensa>*{max-width:var(--col)}
-  /* computador: título e menção lado a lado (no celular, um sobre o outro) */
+  /* computador: título e foto lado a lado (no celular, um sobre o outro) */
   .tela-imprensa>.docs{max-width:1040px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
   .doc-print{display:flex;flex-direction:column}
-  .doc-print img{max-height:calc(var(--im)*280px);margin-block:auto}
+  .doc-print img{max-height:min(calc(var(--im)*280px),42vh);margin-block:auto}
   .com-foto{grid-template-columns:minmax(0,1fr) minmax(0,var(--col));column-gap:64px;align-items:center}
   .com-foto>.foto{height:auto;min-height:min(78vh,720px);align-self:stretch}
   .com-foto>.foto-video{min-height:0;height:min(78vh,720px);align-self:center}
@@ -546,7 +549,7 @@ var P = {
   /* Pergunta 2: um detalhe para cada tipo de caso */
   medicao:{t:'Quanto o bafômetro marcou?', sub:'O valor aparece no comprovante do teste.', opts:[
     {l:'Menos de 0,30 mg/L', s:'menos de 0,30 mg/L', k:'baixo'},
-    {l:'0,30 mg/L ou mais', s:'0,30 mg/L ou mais', k:'crime', eco:'A partir de 0,3 mg/L, o caso também pode virar processo criminal (art. 306 do CTB). É a área do Felipe.'},
+    {l:'0,30 mg/L ou mais', s:'0,30 mg/L ou mais', k:'crime', eco:'A partir de 0,3 mg/L, o caso também pode virar processo criminal (art. 306 do CTB). O Felipe acompanha as duas frentes.'},
     {l:'Não sei ou não lembro', s:'valor não informado', k:'naosei'}]},
   abordagem:{t:'Depois da recusa, o que aconteceu?', opts:[
     {l:'Fui liberado com a autuação', s:'liberado com a autuação', k:'liberado'},
@@ -566,7 +569,7 @@ var P = {
   acidente:{t:'Como foi o acidente?', opts:[
     {l:'Só danos nos veículos', s:'só danos materiais', k:'material'},
     {l:'Alguém se feriu', s:'com ferido', k:'ferido', eco:'Acidente com ferido pode virar inquérito (art. 303 do CTB). Aí a defesa é criminal.'},
-    {l:'Alguém morreu', s:'com morte', k:'morte', eco:'Acidente com morte vira inquérito e, em alguns casos, chega ao Tribunal do Júri, onde o Felipe construiu a carreira.'},
+    {l:'Alguém morreu', s:'com morte', k:'morte', eco:'Acidente com morte vira inquérito (art. 302 do CTB). A defesa começa já no boletim e no inquérito.'},
     {l:'Eu fui a vítima', s:'fui a vítima', k:'vitima', eco:'Quem sofreu o acidente também tem caminhos: responsabilidade e indenização.'}]},
   seguro:{t:'Que motivo a seguradora deu?', opts:[
     {l:'Disse que houve consumo de álcool', s:'alegou álcool', k:'alcool', eco:'Mesmo quando a seguradora alega álcool, a apólice e a recusa podem ser analisadas.'},
@@ -812,7 +815,7 @@ function ligarPergunta(id){
 TELAS.intro=function(){
   var cards=P.oque.opts.map(function(o,i){ return '<button type="button" class="card-opt" data-i="'+i+'" aria-pressed="'+(S.a.oque===i)+'">'+esc(o.l)+'</button>'; }).join('');
   return '<div class="tela com-foto">'+
-    '<figure class="foto foto-intro"><img src="img/felipe-hero.webp" alt="Felipe Raúl Haas, advogado criminalista" width="900" height="1117" fetchpriority="high"><figcaption class="leg"><b>Felipe Raúl Haas</b><span><i class="cargo">Advogado criminalista · </i>OAB/RS 107.991</span></figcaption></figure>'+
+    '<figure class="foto foto-intro"><img src="img/felipe-hero.webp" alt="Felipe Raúl Haas, advogado" width="900" height="1117" fetchpriority="high"><figcaption class="leg"><b>Felipe Raúl Haas</b><span><i class="cargo">Advocacia de trânsito · </i>OAB/RS 107.991</span></figcaption></figure>'+
     '<div class="col">'+
     '<h1 class="h1">Sua CNH corre risco? <em>Descubra em 1 minuto o que fazer no seu caso.</em></h1>'+
     '<div class="fatos x"><span>Com sigilo</span><span>Resultado na hora</span></div>'+
@@ -920,7 +923,7 @@ TELAS.relogio=function(){
 };
 LIGAR.relogio=seguir;
 
-/* Caso 3 · Quem é o Felipe: criminalista no caso de trânsito (sem números de casos ganhos) */
+/* Caso 4 · Quem é o Felipe: advocacia de trânsito, do Detran à Justiça (sem números de casos ganhos) */
 TELAS.felipe=function(){
   var g=grupo(), pk=(opt('preocupa')||{}).k, lead;
   if(vitima()) lead='Atendimento direto com o Felipe, <b>do primeiro contato à última instância.</b>';
@@ -929,11 +932,11 @@ TELAS.felipe=function(){
   else if(g==='lei') lead='Se a Lei Seca virar processo criminal, <b>a sua defesa não troca de mãos.</b>';
   else lead='Leitura técnica do caso: <b>abordagem, notificação, provas e prazos</b>, um a um.';
   return '<div class="tela com-foto">'+
-    '<figure class="foto foto-felipe"><img src="img/felipe-poltrona.webp" alt="Felipe Raúl Haas sentado em poltrona de couro" width="800" height="993"><figcaption class="leg"><b>Felipe Raúl Haas</b><span><i class="cargo">Advogado criminalista · </i>OAB/RS 107.991</span></figcaption></figure>'+
+    '<figure class="foto foto-felipe"><img src="img/felipe-poltrona.webp" alt="Felipe Raúl Haas sentado em poltrona de couro" width="800" height="993"><figcaption class="leg"><b>Felipe Raúl Haas</b><span><i class="cargo">Advocacia de trânsito · </i>OAB/RS 107.991</span></figcaption></figure>'+
     '<div class="col">'+
-    '<h1 class="h-case">Um criminalista <em>no seu caso de trânsito.</em></h1>'+
+    '<h1 class="h-case">Advocacia de trânsito, <em>do Detran à Justiça.</em></h1>'+
     '<p class="lead">'+lead+'</p>'+
-    '<div class="nums x2"><div><b>+10</b><span>anos de advocacia criminal</span></div><div><b>6 + DF</b><span>estados com defesas</span></div><div><b>53 mil</b><span>seguidores no Instagram</span></div></div>'+
+    '<div class="nums x2"><div><b>+10</b><span>anos de advocacia</span></div><div><b>6 + DF</b><span>estados com atuação</span></div><div><b>53 mil</b><span>seguidores no Instagram</span></div></div>'+
     '<p class="cita x">“Além de muito competente, é um advogado humano, acessível e transparente.”<small>Maria Antônia, avaliação no Google</small></p>'+
     botao('Continuar')+
     '</div>'+
@@ -941,17 +944,17 @@ TELAS.felipe=function(){
 };
 LIGAR.felipe=seguir;
 
-/* Caso 3 · Imprensa: uma matéria só, em dois prints da página real. Em cima o título da notícia;
-   embaixo, na mesma matéria, o trecho que cita o Felipe (nome marcado em amarelo) e o resultado da defesa. */
+/* Caso 3 · Imprensa: só matéria de trânsito com o nome do Felipe, em dois prints da página real.
+   Em cima a manchete; embaixo, na mesma matéria, a foto dele com a legenda que o cita (nome marcado). */
 var PRINTS = [
-  {site:'g1.globo.com', img:'print-g1-titulo.webp', w:800, h:376, url:'https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/07/03/dono-outsider-deixa-prisao-socio-segue-foragido.ghtml', alt:'Print do g1: Dono da Outsider Tours deixa prisão no RJ após decisão da Justiça de Sergipe; sócio segue foragido'},
-  {site:'g1.globo.com', img:'print-g1-felipe.webp', w:800, h:448, url:'https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/07/03/dono-outsider-deixa-prisao-socio-segue-foragido.ghtml', alt:'Print do g1, na mesma matéria: a defesa, representada pelos advogados Felipe Raúl Haas e Fernando Martins Xavier de Almeida, obteve decisão judicial que determinou a colocação do cliente em liberdade'}
+  {site:'portalarauto.com.br', img:'print-arauto-titulo.webp', w:800, h:388, url:'https://portalarauto.com.br/08-07-2025/nao-teve-intencao-nenhuma-diz-advogado-sobre-motorista-envolvido-em-acidente-com-morte/', alt:'Print do Portal Arauto: “Não teve intenção nenhuma”, diz advogado sobre motorista envolvido em acidente com morte'},
+  {site:'portalarauto.com.br', img:'print-arauto-felipe.webp', w:800, h:546, url:'https://portalarauto.com.br/08-07-2025/nao-teve-intencao-nenhuma-diz-advogado-sobre-motorista-envolvido-em-acidente-com-morte/', alt:'Print do Portal Arauto, na mesma matéria: foto do Felipe no estúdio da rádio, com a legenda “Felipe Haas faz a defesa do motorista do Uno”'}
 ];
 TELAS.imprensa=function(){
   return '<div class="tela tela-imprensa">'+
     '<p class="tag x">Felipe na imprensa</p>'+
     '<h1 class="h-case">Um nome que a imprensa <em>procura.</em></h1>'+
-    '<p class="lead x">Caso de repercussão nacional em que <b>o Felipe atuou na defesa.</b></p>'+
+    '<p class="lead x">Caso de trânsito em Santa Cruz do Sul, <b>com o Felipe na defesa do motorista.</b></p>'+
     '<div class="docs">'+PRINTS.map(function(d){
       return '<a class="doc-print" href="'+esc(d.url)+'" target="_blank" rel="noopener"><span class="barra" aria-hidden="true"><i></i><i></i><i></i>'+esc(d.site)+'</span>'+
         '<img src="img/'+d.img+'" alt="'+esc(d.alt)+'" width="'+d.w+'" height="'+d.h+'" loading="lazy"></a>';
@@ -970,7 +973,7 @@ function passosMetodo(){
 }
 TELAS.metodo=function(){
   return '<div class="tela com-foto">'+
-    '<figure class="foto foto-maos"><img src="img/felipe-maos.webp" alt="Felipe Raúl Haas sob a luz de um refletor" width="900" height="1123"><figcaption class="leg"><b>Felipe Raúl Haas</b><span><i class="cargo">Advogado criminalista · </i>OAB/RS 107.991</span></figcaption></figure>'+
+    '<figure class="foto foto-maos"><img src="img/felipe-maos.webp" alt="Felipe Raúl Haas sob a luz de um refletor" width="900" height="1123"><figcaption class="leg"><b>Felipe Raúl Haas</b><span><i class="cargo">Advocacia de trânsito · </i>OAB/RS 107.991</span></figcaption></figure>'+
     '<div class="col">'+
     '<p class="tag x">Como funciona</p>'+
     '<h1 class="h-case">Como o Felipe <em>conduz o seu caso.</em></h1>'+
@@ -1171,7 +1174,7 @@ function mensagem(){
 TELAS.whats=function(){
   var g=grupo(), doc = g==='acidente' ? 'o boletim de ocorrência' : g==='seguro' ? 'a apólice ou a negativa' : 'a notificação';
   return '<div class="tela com-foto">'+
-    '<figure class="foto foto-whats"><img src="img/felipe-cta.webp" alt="Felipe Raúl Haas, advogado criminalista" width="900" height="1117"><figcaption class="leg"><b>Felipe Raúl Haas</b><span><i class="cargo">Advogado criminalista · </i>OAB/RS 107.991</span></figcaption></figure>'+
+    '<figure class="foto foto-whats"><img src="img/felipe-cta.webp" alt="Felipe Raúl Haas, advogado" width="900" height="1117"><figcaption class="leg"><b>Felipe Raúl Haas</b><span><i class="cargo">Advocacia de trânsito · </i>OAB/RS 107.991</span></figcaption></figure>'+
     '<div class="col">'+
     '<h1 class="h-case">Mande o seu caso <em>para o Felipe.</em></h1>'+
     '<p class="lead">A mensagem já vai pronta, com as suas respostas. <b>Se tiver '+esc(doc)+', mande uma foto na conversa.</b></p>'+
